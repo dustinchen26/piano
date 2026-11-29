@@ -63,7 +63,7 @@
         .synth-chassis {
             background: linear-gradient(180deg, #1f2937 0%, #111827 40%, #0b0f19 100%);
             box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.85), inset 0 1px 1px rgba(255, 255, 255, 0.15);
-            border: 1px solid rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.12);
         }
 
         .felt-strip {
@@ -80,7 +80,7 @@
             border-radius: 0 0 12px 12px;
             box-shadow: inset 0 8px 16px rgba(0, 0, 0, 0.9);
             flex: 1 1 auto;
-            min-height: 360px;
+            min-height: 220px;
             touch-action: none;
         }
 
@@ -98,7 +98,7 @@
             margin: 0 1px;
             cursor: pointer;
             transform-origin: top center;
-            transition: transform 0.05s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.05s ease, background 0.06s ease;
+            transition: transform 0.04s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.04s ease, background 0.05s ease;
             box-shadow: 0 5px 0 #94a3b8, 0 7px 10px rgba(0, 0, 0, 0.5), inset 0 -4px 6px rgba(255, 255, 255, 0.9);
             display: flex;
             flex-direction: column;
@@ -135,7 +135,7 @@
             border-radius: 0 0 5px 5px;
             cursor: pointer;
             transform-origin: top center;
-            transition: transform 0.05s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.05s ease, background 0.06s ease;
+            transition: transform 0.04s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.04s ease, background 0.05s ease;
             box-shadow: 0 4px 0 #020617, 0 7px 10px rgba(0, 0, 0, 0.75), inset 0 1px 2px rgba(255, 255, 255, 0.25), inset 0 -3px 4px rgba(255, 255, 255, 0.1);
             display: flex;
             flex-direction: column;
@@ -198,37 +198,104 @@
             }
         }
 
-        /* 琴鍵上方選項與簡譜方框：緊湊行高與清晰字級 */
+        /* 琴鍵上方選項與簡譜方框：清晰高對比設計 */
         .compact-btn {
             font-size: 12px;
             line-height: 1.1;
-            padding: 3px 7px;
-            min-height: 26px;
+            padding: 4px 9px;
+            min-height: 28px;
             white-space: nowrap;
         }
         @media (min-width: 1024px) {
             .compact-btn {
                 font-size: 14px;
                 line-height: 1.15;
-                padding: 5px 10px;
-                min-height: 30px;
+                padding: 5px 12px;
+                min-height: 32px;
             }
         }
 
         .compact-select {
             font-size: 12px;
             line-height: 1.1;
-            padding: 3px 6px;
-            min-height: 26px;
+            padding: 4px 8px;
+            min-height: 28px;
             white-space: nowrap;
         }
         @media (min-width: 1024px) {
             .compact-select {
                 font-size: 14px;
                 line-height: 1.15;
-                padding: 4px 9px;
-                min-height: 30px;
+                padding: 5px 10px;
+                min-height: 32px;
             }
+        }
+
+        /* 高對比按鈕配色 */
+        .btn-preset-idle {
+            background: linear-gradient(180deg, #334155 0%, #1e293b 100%);
+            color: #f1f5f9;
+            border: 1px solid #64748b;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.35);
+        }
+        .btn-preset-idle:hover {
+            background: linear-gradient(180deg, #475569 0%, #334155 100%);
+            border-color: #94a3b8;
+        }
+
+        .btn-glow-active {
+            background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%);
+            color: #ffffff;
+            border: 1px solid #7dd3fc;
+            box-shadow: 0 0 14px rgba(14, 165, 233, 0.65);
+        }
+
+        .btn-amber-idle {
+            background: linear-gradient(180deg, #475569 0%, #334155 100%);
+            color: #fde68a;
+            border: 1px solid #f59e0b;
+        }
+        .btn-amber-idle:hover {
+            background: linear-gradient(180deg, #64748b 0%, #475569 100%);
+        }
+
+        .btn-amber-active {
+            background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);
+            color: #ffffff;
+            border: 1px solid #fef08a;
+            box-shadow: 0 0 14px rgba(245, 158, 11, 0.65);
+        }
+
+        .btn-demo-idle {
+            background: linear-gradient(135deg, #059669 0%, #0d9488 100%);
+            color: #ffffff;
+            border: 1px solid #6ee7b7;
+            box-shadow: 0 2px 8px rgba(16, 185, 129, 0.35);
+        }
+        .btn-demo-idle:hover {
+            background: linear-gradient(135deg, #10b981 0%, #14b8a6 100%);
+        }
+
+        .btn-demo-playing {
+            background: linear-gradient(135deg, #e11d48 0%, #be123c 100%);
+            color: #ffffff;
+            border: 1px solid #fda4af;
+            box-shadow: 0 0 14px rgba(225, 29, 72, 0.65);
+        }
+
+        .btn-reset-bright {
+            background: linear-gradient(180deg, #4f46e5 0%, #3730a3 100%);
+            color: #e0e7ff;
+            border: 1px solid #818cf8;
+        }
+        .btn-reset-bright:hover {
+            background: linear-gradient(180deg, #6366f1 0%, #4338ca 100%);
+        }
+
+        .btn-disabled-soft {
+            opacity: 0.45;
+            cursor: not-allowed;
+            filter: grayscale(40%);
         }
 
         .sheet-note-box {
@@ -269,39 +336,25 @@
             to { transform: translateY(-4px) scale(1.15); }
         }
 
-        .btn-glow-active {
-            background: linear-gradient(135deg, #0284c7 0%, #2563eb 100%);
-            color: #ffffff;
-            border-color: #38bdf8;
-            box-shadow: 0 0 12px rgba(56, 189, 248, 0.45);
-        }
-
-        .btn-amber-active {
-            background: linear-gradient(135deg, #d97706 0%, #ea580c 100%);
-            color: #ffffff;
-            border-color: #fbbf24;
-            box-shadow: 0 0 12px rgba(245, 158, 11, 0.45);
-        }
-
         .no-scrollbar::-webkit-scrollbar { height: 3px; }
         .no-scrollbar::-webkit-scrollbar-track { background: #0f172a; }
-        .no-scrollbar::-webkit-scrollbar-thumb { background: #334155; border-radius: 9999px; }
+        .no-scrollbar::-webkit-scrollbar-thumb { background: #475569; border-radius: 9999px; }
 
         input[type="range"] {
             -webkit-appearance: none; appearance: none; background: transparent; cursor: pointer; height: 18px; padding: 0;
         }
-        input[type="range"]::-webkit-slider-runnable-track { height: 5px; background: #334155; border-radius: 3px; }
+        input[type="range"]::-webkit-slider-runnable-track { height: 5px; background: #475569; border-radius: 3px; }
         input[type="range"]::-webkit-slider-thumb {
             -webkit-appearance: none; appearance: none; width: 15px; height: 15px; border-radius: 50%;
-            background: #38bdf8; margin-top: -5px; box-shadow: 0 0 8px rgba(56, 189, 248, 0.7); border: 2px solid #0f172a;
+            background: #38bdf8; margin-top: -5px; box-shadow: 0 0 8px rgba(56, 189, 248, 0.8); border: 2px solid #ffffff;
         }
-        input[type="range"]::-moz-range-track { height: 5px; background: #334155; border-radius: 3px; }
+        input[type="range"]::-moz-range-track { height: 5px; background: #475569; border-radius: 3px; }
         input[type="range"]::-moz-range-thumb {
-            width: 15px; height: 15px; border-radius: 50%; background: #38bdf8; border: 2px solid #0f172a;
-            box-shadow: 0 0 8px rgba(56, 189, 248, 0.7);
+            width: 15px; height: 15px; border-radius: 50%; background: #38bdf8; border: 2px solid #ffffff;
+            box-shadow: 0 0 8px rgba(56, 189, 248, 0.8);
         }
 
-        #portraitPromptModal.hidden-modal { display: none; }
+        .hidden-modal { display: none !important; }
 
         .ktv-char {
             font-family: 'Noto Sans TC', sans-serif;
@@ -325,7 +378,7 @@
             text-shadow: 0 0 14px rgba(250, 204, 21, 0.95), 0 0 24px rgba(251, 146, 60, 0.6);
         }
 
-        /* 橫向模式：最大化琴鍵高度，收合上方多餘行距 */
+        /* 橫向模式：自適應剩餘高度，確保手機橫放時完整顯示 */
         @media (orientation: landscape) and (max-height: 760px) {
             html, body { overflow: hidden; }
             body {
@@ -340,19 +393,6 @@
             .synth-chassis { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; border-radius: 10px; }
             header { display: none !important; }
 
-            .control-panel-grid {
-                display: grid !important;
-                grid-template-columns: repeat(12, minmax(0, 1fr)) !important;
-                gap: 4px !important;
-                padding: 2px 5px !important;
-                line-height: 1.1 !important;
-                border-bottom: 1px solid rgba(255,255,255,0.1);
-                flex-shrink: 0;
-            }
-            .control-panel-grid > :nth-child(1) { grid-column: span 5; padding: 1px 3px; }
-            .control-panel-grid > :nth-child(2) { grid-column: span 7; min-height: 36px; }
-            .control-panel-grid .ktv-char { font-size: 18px !important; line-height: 1.1 !important; }
-
             .tutor-bar {
                 padding: 2px 5px !important;
                 gap: 2px !important;
@@ -363,19 +403,32 @@
             .tutor-bar .compact-select {
                 font-size: 12px !important;
                 line-height: 1.1 !important;
-                padding: 2px 6px !important;
+                padding: 2px 7px !important;
                 min-height: 24px !important;
             }
             .tutor-bar .sheet-scroll-box { padding: 1px 2px !important; }
-            .tutor-bar .sheet-note-box { width: 40px; height: 32px; }
+            .tutor-bar .sheet-note-box { width: 40px; height: 30px; }
 
-            .keys-section { flex: 1 1 auto; min-height: 250px; }
-            .piano-bed { height: 100% !important; min-height: 250px; padding: 0 2px 2px 2px !important; border-radius: 0 0 8px 8px; }
+            .control-panel-grid {
+                display: grid !important;
+                grid-template-columns: repeat(12, minmax(0, 1fr)) !important;
+                gap: 4px !important;
+                padding: 2px 5px !important;
+                line-height: 1.1 !important;
+                border-bottom: 1px solid rgba(255,255,255,0.1);
+                flex-shrink: 0;
+            }
+            .control-panel-grid > :nth-child(1) { grid-column: span 5; padding: 1px 3px; }
+            .control-panel-grid > :nth-child(2) { grid-column: span 7; min-height: 34px; }
+            .control-panel-grid .ktv-char { font-size: 18px !important; line-height: 1.1 !important; }
+
+            .keys-section { flex: 1 1 auto; min-height: 0; }
+            .piano-bed { height: 100% !important; min-height: 140px; padding: 0 2px 2px 2px !important; border-radius: 0 0 8px 8px; }
             footer { display: none !important; }
         }
 
         @media (orientation: portrait) {
-            .piano-bed { min-height: 360px; }
+            .piano-bed { min-height: 340px; }
             footer { display: none !important; }
         }
     </style>
@@ -386,50 +439,75 @@
         🔍 還原縮放
     </button>
 
-    <div id="lineBrowserBanner" class="hidden w-full mb-0.5 px-2.5 py-1 rounded-lg bg-amber-500/15 border border-amber-400/40 text-amber-200 text-xs flex items-center justify-between gap-2 shrink-0">
-        <span class="truncate">⚠️ 建議用外部瀏覽器開啟，橫向與音效更順暢。</span>
-        <button id="closeLineBannerBtn" class="text-amber-300 hover:text-white font-bold shrink-0 px-1">✕</button>
+    <div id="lineBrowserBanner" class="hidden w-full mb-0.5 px-2.5 py-1 rounded-lg bg-amber-500/20 border border-amber-400/50 text-amber-100 text-xs flex items-center justify-between gap-2 shrink-0">
+        <span class="truncate">🔊 若在 LINE 內無聲，請確認手機未開靜音，或點右下角「⋮」用外部瀏覽器開啟。</span>
+        <button id="closeLineBannerBtn" class="text-amber-200 hover:text-white font-bold shrink-0 px-1">✕</button>
     </div>
 
-    <div id="portraitPromptModal" class="hidden-modal fixed inset-0 z-50 bg-slate-950/95 backdrop-blur-md flex flex-col items-center justify-center p-6 text-center">
-        <div class="w-16 h-16 rounded-2xl bg-sky-500/15 border border-sky-400/40 flex items-center justify-center mb-4 animate-bounce">
-            <svg class="w-9 h-9 text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
-            </svg>
+    <!-- 開場操作教學與音訊啟動視窗（一打開網頁即顯示） -->
+    <div id="welcomeGuideModal" class="fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-3 sm:p-5">
+        <div class="w-full max-w-md rounded-2xl bg-slate-900 border border-sky-400/40 shadow-2xl p-4 sm:p-6 text-left flex flex-col gap-3">
+            <div class="flex items-center gap-2.5 border-b border-slate-700/80 pb-2.5">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-400 to-indigo-600 flex items-center justify-center text-lg shadow">
+                    🎹
+                </div>
+                <div>
+                    <h2 class="text-base sm:text-lg font-black text-white leading-tight">歡迎使用 For Winny 電子琴</h2>
+                    <p class="text-xs text-sky-300">支援手機多指觸控和弦與自動示範彈奏</p>
+                </div>
+            </div>
+
+            <div class="space-y-2 text-xs sm:text-sm text-slate-200 leading-relaxed">
+                <div class="p-2.5 rounded-xl bg-slate-800/90 border border-slate-700">
+                    <div class="font-bold text-amber-300 mb-0.5">1️⃣ 最上方選單：決定自己彈或自動彈</div>
+                    <p class="text-slate-300">在最上方「<span class="text-white font-bold">琴譜</span>」下拉選單切換「<span class="text-emerald-300 font-bold">自由彈奏</span>」或內建歌曲（給愛麗絲、小星星、小幸運）。選曲後可按「<span class="text-emerald-300 font-bold">▶ 示範</span>」自動播放，或看「<span class="text-amber-300 font-bold">💡 亮燈</span>」提示跟彈。</p>
+                </div>
+
+                <div class="p-2.5 rounded-xl bg-slate-800/90 border border-slate-700">
+                    <div class="font-bold text-sky-300 mb-0.5">2️⃣ 第二排選單：切換曲風音色</div>
+                    <p class="text-slate-300">可隨時切換 <span class="text-white font-bold">鋼琴、電鋼琴、管風琴、8-Bit</span> 四種音色，支援多指同時按壓彈出和弦。</p>
+                </div>
+
+                <div class="p-2.5 rounded-xl bg-amber-500/15 border border-amber-400/40 text-amber-100">
+                    <div class="font-bold text-amber-300 mb-0.5">🔊 手機聲音小提醒（iPhone / Samsung / LINE）</div>
+                    <p>請先調高媒體音量；若使用 <span class="font-bold text-white">iPhone</span>，請確認機身左側<span class="font-bold text-white">靜音開關已關閉（切勿切到靜音模式）</span>。</p>
+                </div>
+            </div>
+
+            <button id="startPlayModalBtn" class="w-full py-2.5 px-5 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white font-black text-sm sm:text-base shadow-lg shadow-sky-500/30 border border-sky-300 transition-all cursor-pointer">
+                🔊 我知道了，啟動音效並開始彈奏！
+            </button>
         </div>
-        <h2 class="text-xl font-black text-white mb-2">請把手機轉橫</h2>
-        <p class="text-sm text-slate-300 max-w-xs leading-relaxed mb-5">
-            請將手機轉為橫向以獲得更寬的琴鍵，系統已嘗試自動切換橫向顯示。
-        </p>
-        <button id="dismissPortraitModalBtn" class="py-2.5 px-6 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-sm border border-slate-700 whitespace-nowrap">
-            開始彈奏
-        </button>
     </div>
 
     <header class="w-full flex flex-wrap items-center justify-between gap-1.5 mb-1 px-1 sm:px-2 shrink-0">
         <div class="flex items-center gap-2">
             <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-gradient-to-br from-sky-400 to-indigo-600 flex items-center justify-center shadow-md shrink-0">
                 <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"/>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2M9 10l12-3"/>
                 </svg>
             </div>
             <div class="flex items-baseline gap-1.5">
                 <h1 class="text-sm sm:text-lg font-black tracking-wide bg-clip-text text-transparent bg-gradient-to-r from-white via-sky-200 to-indigo-300 whitespace-nowrap">
                     For Winny電子琴
                 </h1>
-                <span class="text-[11px] text-slate-400 whitespace-nowrap">~by Dustin</span>
+                <span class="text-[11px] text-slate-300 whitespace-nowrap">~by Dustin</span>
             </div>
         </div>
 
-        <div class="flex items-center gap-2 bg-slate-900/80 border border-slate-700/70 px-2.5 py-0.5 rounded-lg">
+        <div class="flex items-center gap-2 bg-slate-800/90 border border-slate-600 px-2.5 py-0.5 rounded-lg">
+            <button id="openHelpBtn" class="text-xs px-2 py-0.5 rounded-md bg-sky-600 hover:bg-sky-500 text-white font-bold border border-sky-300 whitespace-nowrap">
+                ❓ 說明
+            </button>
+
             <div class="flex items-center gap-1">
-                <span class="text-xs text-slate-400 font-medium hidden sm:inline whitespace-nowrap">音量</span>
-                <input type="range" id="masterVolume" min="0" max="1" step="0.01" value="0.75" class="w-16 sm:w-24">
+                <span class="text-xs text-slate-200 font-bold hidden sm:inline whitespace-nowrap">音量</span>
+                <input type="range" id="masterVolume" min="0" max="1" step="0.01" value="0.85" class="w-16 sm:w-24">
             </div>
 
-            <span id="audioStatusBadge" class="hidden md:inline-flex items-center gap-1.5 text-xs px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-300 border border-amber-500/30 whitespace-nowrap">
+            <span id="audioStatusBadge" class="hidden md:inline-flex items-center gap-1.5 text-xs px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-200 border border-amber-400/50 whitespace-nowrap">
                 <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
-                點擊琴鍵啟動音效
+                點擊啟動音效
             </span>
         </div>
     </header>
@@ -437,26 +515,66 @@
     <main class="w-full flex-1 flex flex-col justify-start">
         <div class="synth-chassis rounded-2xl overflow-hidden flex flex-col flex-1">
 
-            <div class="control-panel-grid grid grid-cols-1 lg:grid-cols-12 gap-1 p-1 sm:px-3 sm:py-1.5 border-b border-slate-800/90 bg-slate-900/60 shrink-0">
+            <!-- 第一層（最上方）：琴譜選擇（自由彈奏 vs. 自動彈奏示範 / 亮燈跟彈） -->
+            <div class="tutor-bar bg-slate-900 border-b border-slate-700 px-1.5 sm:px-3 py-1.5 flex flex-col gap-1 shrink-0">
+                <div class="flex flex-wrap items-center justify-between gap-1">
+                    <div class="flex flex-nowrap items-center gap-1.5 overflow-x-auto no-scrollbar">
+                        <label for="songSelector" class="text-xs lg:text-sm font-black text-amber-300 whitespace-nowrap shrink-0 leading-none">🎼 琴譜：</label>
+                        <select id="songSelector" class="bg-slate-800 border-2 border-amber-400 text-white compact-select font-bold rounded-lg focus:outline-none focus:border-sky-400 cursor-pointer shrink-0 shadow">
+                        </select>
 
-                <div class="lg:col-span-5 flex flex-col justify-center bg-slate-950/70 p-1 rounded-lg border border-slate-800">
-                    <div class="grid grid-cols-4 lg:grid-cols-2 gap-1" id="presetButtons">
-                        <button data-preset="grand" class="preset-btn btn-glow-active compact-btn rounded-lg border border-slate-700 font-bold transition-all flex items-center justify-center gap-1">
+                        <button id="demoPlayBtn" class="btn-demo-idle compact-btn font-bold rounded-lg transition-all flex items-center gap-0.5 shrink-0">
+                            ▶ 自動示範
+                        </button>
+
+                        <button id="toggleGuideBtn" class="btn-amber-idle compact-btn font-bold rounded-lg transition-all flex items-center gap-0.5 shrink-0">
+                            💡 亮燈：關
+                        </button>
+
+                        <button id="resetSongBtn" class="btn-reset-bright compact-btn font-bold rounded-lg transition-all shrink-0">
+                            ↺ 重來
+                        </button>
+                    </div>
+
+                    <div class="flex items-center gap-1.5 text-xs lg:text-sm shrink-0">
+                        <span id="tutorFeedbackText" class="text-emerald-300 font-bold whitespace-nowrap leading-none">自由彈奏</span>
+                        <span id="songProgressBadge" class="font-mono-tech bg-slate-800 border border-slate-600 px-1.5 py-0.5 rounded text-slate-100 whitespace-nowrap leading-none">
+                            自由
+                        </span>
+                    </div>
+                </div>
+
+                <div class="sheet-scroll-box relative bg-slate-950/90 border border-slate-700 rounded-lg p-0.5 overflow-hidden">
+                    <div class="absolute top-0 left-0 h-0.5 bg-slate-800 w-full">
+                        <div id="songProgressBar" class="h-full bg-gradient-to-r from-amber-400 to-emerald-400 transition-all duration-200" style="width: 0%;"></div>
+                    </div>
+
+                    <div id="sheetNotesTrack" class="flex items-center gap-1 overflow-x-auto no-scrollbar py-0.5 px-0.5 scroll-smooth">
+                    </div>
+                </div>
+            </div>
+
+            <!-- 第二層（下方）：選擇曲風音色（鋼琴 / 電鋼琴 / 管風琴 / 8-Bit）與頻譜歌詞 -->
+            <div class="control-panel-grid grid grid-cols-1 lg:grid-cols-12 gap-1.5 p-1.5 sm:px-3 sm:py-1.5 border-b border-slate-700/90 bg-slate-800/80 shrink-0">
+
+                <div class="lg:col-span-5 flex flex-col justify-center bg-slate-900/90 p-1 rounded-lg border border-slate-700">
+                    <div class="grid grid-cols-4 lg:grid-cols-2 gap-1.5" id="presetButtons">
+                        <button data-preset="grand" class="preset-btn btn-glow-active compact-btn rounded-lg font-bold transition-all flex items-center justify-center gap-1">
                             🎹 鋼琴
                         </button>
-                        <button data-preset="epiano" class="preset-btn bg-slate-800/80 hover:bg-slate-700 text-slate-200 compact-btn rounded-lg border border-slate-700 font-bold transition-all flex items-center justify-center gap-1">
+                        <button data-preset="epiano" class="preset-btn btn-preset-idle compact-btn rounded-lg font-bold transition-all flex items-center justify-center gap-1">
                             ✨ 電鋼琴
                         </button>
-                        <button data-preset="organ" class="preset-btn bg-slate-800/80 hover:bg-slate-700 text-slate-200 compact-btn rounded-lg border border-slate-700 font-bold transition-all flex items-center justify-center gap-1">
+                        <button data-preset="organ" class="preset-btn btn-preset-idle compact-btn rounded-lg font-bold transition-all flex items-center justify-center gap-1">
                             ⛪ 管風琴
                         </button>
-                        <button data-preset="retro8bit" class="preset-btn bg-slate-800/80 hover:bg-slate-700 text-slate-200 compact-btn rounded-lg border border-slate-700 font-bold transition-all flex items-center justify-center gap-1">
+                        <button data-preset="retro8bit" class="preset-btn btn-preset-idle compact-btn rounded-lg font-bold transition-all flex items-center justify-center gap-1">
                             👾 8-Bit
                         </button>
                     </div>
                 </div>
 
-                <div class="lg:col-span-7 relative rounded-lg overflow-hidden bg-[#04070d] border border-slate-700/80 shadow-inner min-h-[44px] sm:min-h-[60px] flex flex-col justify-between">
+                <div class="lg:col-span-7 relative rounded-lg overflow-hidden bg-[#04070d] border border-slate-600 shadow-inner min-h-[44px] sm:min-h-[60px] flex flex-col justify-between">
                     <canvas id="visualizerCanvas" class="absolute inset-0 w-full h-full block"></canvas>
 
                     <div class="relative z-10 flex items-center justify-between px-2 pt-0.5 pointer-events-none">
@@ -465,44 +583,6 @@
 
                     <div id="ktvLyrics" class="relative z-10 flex-1 flex items-center justify-center overflow-x-auto no-scrollbar px-2 pb-0.5 min-h-[24px]">
                         <div id="ktvLine" class="flex items-center justify-center gap-0.5 whitespace-nowrap"></div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="tutor-bar bg-slate-950/90 border-b border-slate-800 px-1.5 sm:px-3 py-1 flex flex-col gap-1 shrink-0">
-                <div class="flex flex-wrap items-center justify-between gap-1">
-                    <div class="flex flex-nowrap items-center gap-1 overflow-x-auto no-scrollbar">
-                        <label for="songSelector" class="text-xs lg:text-sm font-bold text-sky-300 whitespace-nowrap shrink-0 leading-none">琴譜：</label>
-                        <select id="songSelector" class="bg-slate-900 border border-slate-700 text-slate-100 compact-select font-bold rounded-lg focus:outline-none focus:border-amber-400 cursor-pointer shrink-0">
-                        </select>
-
-                        <button id="toggleGuideBtn" class="bg-slate-800 hover:bg-slate-700 text-slate-300 border-slate-700 compact-btn font-bold rounded-lg border transition-all flex items-center gap-0.5 shrink-0">
-                            💡 亮燈：關
-                        </button>
-
-                        <button id="demoPlayBtn" class="bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-600 compact-btn font-bold rounded-lg transition-all flex items-center gap-0.5 shrink-0">
-                            ▶ 示範
-                        </button>
-
-                        <button id="resetSongBtn" class="bg-slate-800/80 hover:bg-slate-700 text-slate-300 border border-slate-700 compact-btn font-bold rounded-lg transition-all shrink-0">
-                            ↺ 重來
-                        </button>
-                    </div>
-
-                    <div class="flex items-center gap-1.5 text-xs lg:text-sm shrink-0">
-                        <span id="tutorFeedbackText" class="text-emerald-400 font-bold whitespace-nowrap leading-none">自由彈奏</span>
-                        <span id="songProgressBadge" class="font-mono-tech bg-slate-900 border border-slate-700 px-1.5 py-0.5 rounded text-slate-300 whitespace-nowrap leading-none">
-                            自由
-                        </span>
-                    </div>
-                </div>
-
-                <div class="sheet-scroll-box relative bg-slate-900/90 border border-slate-800 rounded-lg p-0.5 overflow-hidden">
-                    <div class="absolute top-0 left-0 h-0.5 bg-slate-800 w-full">
-                        <div id="songProgressBar" class="h-full bg-gradient-to-r from-amber-400 to-emerald-400 transition-all duration-200" style="width: 0%;"></div>
-                    </div>
-
-                    <div id="sheetNotesTrack" class="flex items-center gap-1 overflow-x-auto no-scrollbar py-0.5 px-0.5 scroll-smooth">
                     </div>
                 </div>
             </div>
@@ -524,7 +604,7 @@
         </div>
     </main>
 
-    <footer class="w-full mt-1 px-2 text-xs text-slate-400 shrink-0">
+    <footer class="w-full mt-1 px-2 text-xs text-slate-300 shrink-0">
         ⌨️ 電腦鍵盤：低音 <code class="text-sky-300">Z X C V B N M</code>（黑鍵 <code class="text-sky-300">5 6 7 8 9</code>）、中音 <code class="text-sky-300">A S D F G H J</code>（黑鍵 <code class="text-sky-300">W E T Y U</code>）、高音 <code class="text-sky-300">K L ; ' Enter 1 2</code>（黑鍵 <code class="text-sky-300">O P ] Backspace 2</code>）
     </footer>
 
@@ -536,7 +616,7 @@
         let lastTouchEnd = 0;
         document.addEventListener('touchend', function (e) {
             const now = Date.now();
-            if (now - lastTouchEnd <= 300) {
+            if (now - lastTouchEnd <= 300 && e.cancelable) {
                 e.preventDefault();
             }
             lastTouchEnd = now;
@@ -584,7 +664,7 @@
         const SONG_LIBRARY = [
             {
                 id: 'free-play',
-                title: '🎹 自由彈奏',
+                title: '🎹 自由彈奏（自己彈）',
                 isFreePlay: true,
                 tempo: 110,
                 notes: []
@@ -903,7 +983,11 @@
         ];
 
         const NOTE_NAME_TO_DEF = new Map();
-        KEY_DEFINITIONS.forEach(k => NOTE_NAME_TO_DEF.set(`${k.note}${k.octave}`, k));
+        const KEYCODE_TO_MIDI = new Map();
+        KEY_DEFINITIONS.forEach(k => {
+            NOTE_NAME_TO_DEF.set(`${k.note}${k.octave}`, k);
+            KEYCODE_TO_MIDI.set(k.keyCode, k.midi);
+        });
 
         const TONE_PRESETS = {
             grand: { attack: 0.012, decay: 0.45, sustain: 0.25, release: 0.65 },
@@ -914,47 +998,95 @@
 
         const state = {
             audioCtx: null, masterGain: null, analyser: null, compressor: null,
+            audioUnlocked: false,
             currentPreset: 'grand',
-            activeVoices: new Map(), pressedKeyboardCodes: new Set(),
-            activePointers: new Map(), particles: [], dismissedPortraitModal: false,
+            activeVoices: new Map(),
+            pressedKeyboardCodes: new Set(),
+            activePointers: new Map(),
+            particles: [],
             tutorEnabled: false, currentSongIndex: 0, currentNoteIndex: 0, isDemoPlaying: false, demoTimers: []
         };
 
         const keyElementsMap = new Map();
 
+        function isMidiStillHeld(midi) {
+            for (const info of state.activePointers.values()) {
+                if (info.midi === midi) return true;
+            }
+            for (const code of state.pressedKeyboardCodes) {
+                if (KEYCODE_TO_MIDI.get(code) === midi) return true;
+            }
+            return false;
+        }
+
         function syncActiveKeys() {
             keyElementsMap.forEach((el, midi) => {
-                if (state.activeVoices.has(midi)) el.classList.add('active');
+                const voices = state.activeVoices.get(midi);
+                if (voices && voices.length > 0) el.classList.add('active');
                 else el.classList.remove('active');
             });
             updateActiveNotesDisplay();
         }
 
+        // 針對 iPhone Safari / Samsung Internet / LINE 內建瀏覽器 / Chrome 的完整音訊解鎖機制
+        function unlockAudioContextForMobile() {
+            try {
+                if (!state.audioCtx) {
+                    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                    if (!AudioContextClass) return;
+                    state.audioCtx = new AudioContextClass();
+
+                    state.compressor = state.audioCtx.createDynamicsCompressor();
+                    state.compressor.threshold.setValueAtTime(-16, state.audioCtx.currentTime);
+                    state.compressor.knee.setValueAtTime(20, state.audioCtx.currentTime);
+                    state.compressor.ratio.setValueAtTime(6, state.audioCtx.currentTime);
+                    state.compressor.attack.setValueAtTime(0.005, state.audioCtx.currentTime);
+                    state.compressor.release.setValueAtTime(0.25, state.audioCtx.currentTime);
+
+                    state.masterGain = state.audioCtx.createGain();
+                    const volEl = document.getElementById('masterVolume');
+                    const volVal = volEl ? parseFloat(volEl.value) : 0.85;
+                    state.masterGain.gain.setValueAtTime(volVal, state.audioCtx.currentTime);
+
+                    state.analyser = state.audioCtx.createAnalyser();
+                    state.analyser.fftSize = 256;
+                    state.analyser.smoothingTimeConstant = 0.82;
+
+                    state.compressor.connect(state.masterGain);
+                    state.masterGain.connect(state.analyser);
+                    state.analyser.connect(state.audioCtx.destination);
+                }
+
+                if (state.audioCtx.state === 'suspended' || state.audioCtx.state === 'interrupted') {
+                    state.audioCtx.resume().catch(() => {});
+                }
+
+                // 播放一段極短的無聲緩衝區，強制解除 iOS / LINE WebView 的 AudioContext 鎖定
+                if (!state.audioUnlocked && state.audioCtx) {
+                    const buffer = state.audioCtx.createBuffer(1, 1, 22050);
+                    const source = state.audioCtx.createBufferSource();
+                    source.buffer = buffer;
+                    source.connect(state.audioCtx.destination);
+                    if (typeof source.start === 'function') {
+                        source.start(0);
+                    } else if (typeof source.noteOn === 'function') {
+                        source.noteOn(0);
+                    }
+                    state.audioUnlocked = true;
+                }
+
+                const badge = document.getElementById('audioStatusBadge');
+                if (badge && state.audioCtx && state.audioCtx.state === 'running') {
+                    badge.className = 'hidden md:inline-flex items-center gap-1.5 text-xs px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-200 border border-emerald-400/50 whitespace-nowrap';
+                    badge.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-400"></span>音效已就緒';
+                }
+            } catch (e) {
+                console.warn('Audio unlock warning:', e);
+            }
+        }
+
         function initAudioEngine() {
-            if (!state.audioCtx) {
-                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-                state.audioCtx = new AudioContextClass();
-                state.compressor = state.audioCtx.createDynamicsCompressor();
-                state.compressor.threshold.setValueAtTime(-16, state.audioCtx.currentTime);
-                state.compressor.knee.setValueAtTime(20, state.audioCtx.currentTime);
-                state.compressor.ratio.setValueAtTime(6, state.audioCtx.currentTime);
-                state.compressor.attack.setValueAtTime(0.005, state.audioCtx.currentTime);
-                state.compressor.release.setValueAtTime(0.25, state.audioCtx.currentTime);
-                state.masterGain = state.audioCtx.createGain();
-                state.masterGain.gain.setValueAtTime(parseFloat(document.getElementById('masterVolume').value), state.audioCtx.currentTime);
-                state.analyser = state.audioCtx.createAnalyser();
-                state.analyser.fftSize = 256;
-                state.analyser.smoothingTimeConstant = 0.82;
-                state.compressor.connect(state.masterGain);
-                state.masterGain.connect(state.analyser);
-                state.analyser.connect(state.audioCtx.destination);
-            }
-            if (state.audioCtx.state === 'suspended') state.audioCtx.resume().catch(() => {});
-            const badge = document.getElementById('audioStatusBadge');
-            if (badge) {
-                badge.className = 'hidden md:inline-flex items-center gap-1.5 text-xs px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/40 whitespace-nowrap';
-                badge.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-400"></span>音效已就緒';
-            }
+            unlockAudioContextForMobile();
         }
 
         function midiToFreq(midi) { return 440 * Math.pow(2, (midi - 69) / 12); }
@@ -963,9 +1095,16 @@
             try {
                 initAudioEngine();
                 const ctx = state.audioCtx;
-                if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+                if (!ctx) return;
+                if (ctx.state !== 'running') {
+                    ctx.resume().catch(() => {});
+                }
                 const now = ctx.currentTime;
-                if (state.activeVoices.has(baseMidi)) forceStopVoice(baseMidi, 0.03);
+
+                if (state.activeVoices.has(baseMidi)) {
+                    releaseVoicesForMidi(baseMidi, 0.04);
+                }
+
                 const freq = midiToFreq(baseMidi);
                 const preset = TONE_PRESETS[state.currentPreset];
                 const envGain = ctx.createGain();
@@ -1012,13 +1151,17 @@
                 }
 
                 filter.connect(envGain); envGain.connect(state.compressor);
-                const peakGain = 0.34;
+                const peakGain = 0.36;
                 envGain.gain.setValueAtTime(0.0001, now);
                 envGain.gain.linearRampToValueAtTime(peakGain, now + preset.attack);
                 envGain.gain.exponentialRampToValueAtTime(Math.max(peakGain * preset.sustain, 0.001), now + preset.attack + preset.decay);
                 oscillators.forEach(osc => osc.start(now));
 
-                state.activeVoices.set(baseMidi, { oscillators, envGain, actualMidi: baseMidi });
+                if (!state.activeVoices.has(baseMidi)) {
+                    state.activeVoices.set(baseMidi, []);
+                }
+                state.activeVoices.get(baseMidi).push({ oscillators, envGain, actualMidi: baseMidi });
+
                 syncActiveKeys();
                 spawnNoteParticles(baseMidi);
                 const currentSong = SONG_LIBRARY[state.currentSongIndex];
@@ -1028,32 +1171,60 @@
             } catch (err) { console.error('音訊播放發生錯誤:', err); }
         }
 
-        function noteOff(baseMidi) {
-            if (!state.activeVoices.has(baseMidi)) { syncActiveKeys(); return; }
-            forceStopVoice(baseMidi, TONE_PRESETS[state.currentPreset].release);
+        function noteOff(baseMidi, force = false) {
+            if (!force && isMidiStillHeld(baseMidi)) {
+                syncActiveKeys();
+                return;
+            }
+            releaseVoicesForMidi(baseMidi, TONE_PRESETS[state.currentPreset].release);
             syncActiveKeys();
         }
 
-        function forceStopVoice(baseMidi, releaseTime) {
-            const voice = state.activeVoices.get(baseMidi);
-            if (!voice || !state.audioCtx) return;
+        function releaseVoicesForMidi(baseMidi, releaseTime) {
+            const voices = state.activeVoices.get(baseMidi);
+            if (!voices || voices.length === 0 || !state.audioCtx) {
+                state.activeVoices.delete(baseMidi);
+                return;
+            }
             const ctx = state.audioCtx, now = ctx.currentTime;
-            try {
-                voice.envGain.gain.cancelScheduledValues(now);
-                voice.envGain.gain.setValueAtTime(Math.max(voice.envGain.gain.value, 0.0001), now);
-                voice.envGain.gain.exponentialRampToValueAtTime(0.0001, now + releaseTime);
-                voice.oscillators.forEach(osc => osc.stop(now + releaseTime + 0.02));
-            } catch (e) {}
+            voices.forEach(voice => {
+                try {
+                    voice.envGain.gain.cancelScheduledValues(now);
+                    voice.envGain.gain.setValueAtTime(Math.max(voice.envGain.gain.value, 0.0001), now);
+                    voice.envGain.gain.exponentialRampToValueAtTime(0.0001, now + releaseTime);
+                    voice.oscillators.forEach(osc => osc.stop(now + releaseTime + 0.02));
+                } catch (e) {}
+            });
             state.activeVoices.delete(baseMidi);
         }
 
         function syncGuideButtonUI() {
             const btn = document.getElementById('toggleGuideBtn');
+            const demoBtn = document.getElementById('demoPlayBtn');
+            const resetBtn = document.getElementById('resetSongBtn');
+            const song = SONG_LIBRARY[state.currentSongIndex];
+            const free = isFreePlaySong(song);
+
+            if (free) {
+                btn.className = 'btn-amber-idle btn-disabled-soft compact-btn font-bold rounded-lg transition-all flex items-center gap-0.5 shrink-0';
+                btn.textContent = '💡 亮燈：關';
+                if (!state.isDemoPlaying) {
+                    demoBtn.className = 'btn-demo-idle btn-disabled-soft compact-btn font-bold rounded-lg transition-all flex items-center gap-0.5 shrink-0';
+                }
+                resetBtn.className = 'btn-reset-bright btn-disabled-soft compact-btn font-bold rounded-lg transition-all shrink-0';
+                return;
+            }
+
+            resetBtn.className = 'btn-reset-bright compact-btn font-bold rounded-lg transition-all shrink-0';
+            if (!state.isDemoPlaying) {
+                demoBtn.className = 'btn-demo-idle compact-btn font-bold rounded-lg transition-all flex items-center gap-0.5 shrink-0';
+            }
+
             if (state.tutorEnabled) {
-                btn.className = 'btn-amber-active compact-btn font-bold rounded-lg border transition-all flex items-center gap-0.5 shrink-0';
+                btn.className = 'btn-amber-active compact-btn font-bold rounded-lg transition-all flex items-center gap-0.5 shrink-0';
                 btn.textContent = '💡 亮燈：開';
             } else {
-                btn.className = 'bg-slate-800 hover:bg-slate-700 text-slate-300 border-slate-700 compact-btn font-bold rounded-lg border transition-all flex items-center gap-0.5 shrink-0';
+                btn.className = 'btn-amber-idle compact-btn font-bold rounded-lg transition-all flex items-center gap-0.5 shrink-0';
                 btn.textContent = '💡 亮燈：關';
             }
         }
@@ -1067,6 +1238,7 @@
             });
             selector.value = String(state.currentSongIndex);
             selector.addEventListener('change', (e) => {
+                initAudioEngine();
                 stopDemoPlayback();
                 state.currentSongIndex = parseInt(e.target.value, 10);
                 state.currentNoteIndex = 0;
@@ -1077,6 +1249,7 @@
                 highlightCurrentGuideKey();
             });
             document.getElementById('toggleGuideBtn').addEventListener('click', () => {
+                initAudioEngine();
                 const song = SONG_LIBRARY[state.currentSongIndex];
                 if (isFreePlaySong(song)) return;
                 state.tutorEnabled = !state.tutorEnabled;
@@ -1084,11 +1257,15 @@
                 highlightCurrentGuideKey();
             });
             document.getElementById('demoPlayBtn').addEventListener('click', () => {
+                initAudioEngine();
                 const song = SONG_LIBRARY[state.currentSongIndex];
                 if (isFreePlaySong(song)) return;
                 state.isDemoPlaying ? stopDemoPlayback() : startDemoPlayback();
             });
             document.getElementById('resetSongBtn').addEventListener('click', () => {
+                initAudioEngine();
+                const song = SONG_LIBRARY[state.currentSongIndex];
+                if (isFreePlaySong(song)) return;
                 stopDemoPlayback(); state.currentNoteIndex = 0; renderSheetTrack(); highlightCurrentGuideKey();
             });
             syncGuideButtonUI();
@@ -1102,8 +1279,8 @@
             track.innerHTML = '';
             if (isFreePlaySong(song)) {
                 const hint = document.createElement('div');
-                hint.className = 'w-full h-9 sm:h-11 flex items-center justify-center text-xs sm:text-sm text-emerald-300/90 font-medium whitespace-nowrap px-2 leading-none';
-                hint.textContent = '自由彈奏模式：不限曲目，可直接按琴鍵或切換上方琴譜跟彈';
+                hint.className = 'w-full h-9 sm:h-11 flex items-center justify-center text-xs sm:text-sm text-emerald-300 font-bold whitespace-nowrap px-2 leading-none';
+                hint.textContent = '🎹 自由彈奏模式：可直接按下方琴鍵自由彈，或從上方「琴譜」選歌自動示範';
                 track.appendChild(hint);
                 updateSheetTrackUI();
                 return;
@@ -1113,6 +1290,7 @@
                 card.id = `sheet-note-${idx}`;
                 card.className = 'sheet-note-box border';
                 card.addEventListener('click', () => {
+                    initAudioEngine();
                     stopDemoPlayback(); state.currentNoteIndex = idx; updateSheetTrackUI(); highlightCurrentGuideKey();
                 });
                 card.innerHTML = formatSolfegeHtml(item.s, 'text-sm sm:text-base lg:text-xl font-mono-tech font-black');
@@ -1137,12 +1315,12 @@
                 const card = document.getElementById(`sheet-note-${i}`);
                 if (!card) continue;
                 if (i < current) {
-                    card.className = 'sheet-note-box border border-emerald-500/30 bg-emerald-950/30 text-emerald-400/70';
+                    card.className = 'sheet-note-box border border-emerald-400/50 bg-emerald-900/40 text-emerald-300';
                 } else if (i === current) {
-                    card.className = 'sheet-note-box border-2 border-amber-400 bg-amber-500/20 text-amber-200 shadow-[0_0_12px_rgba(251,191,36,0.35)]';
+                    card.className = 'sheet-note-box border-2 border-amber-300 bg-amber-500/30 text-amber-100 shadow-[0_0_12px_rgba(251,191,36,0.5)]';
                     card.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
                 } else {
-                    card.className = 'sheet-note-box border border-slate-800 bg-slate-950/80 text-slate-200 hover:border-slate-600';
+                    card.className = 'sheet-note-box border border-slate-700 bg-slate-900 text-slate-100 hover:border-slate-500';
                 }
             }
             renderKtvLyrics();
@@ -1154,12 +1332,12 @@
             const song = SONG_LIBRARY[state.currentSongIndex];
             if (isFreePlaySong(song) || !state.tutorEnabled) {
                 feedbackEl.textContent = '自由彈奏';
-                feedbackEl.className = 'text-emerald-400 font-bold whitespace-nowrap leading-none';
+                feedbackEl.className = 'text-emerald-300 font-bold whitespace-nowrap leading-none';
                 return;
             }
             if (state.currentNoteIndex >= song.notes.length) {
                 feedbackEl.textContent = '🎉 恭喜完成！';
-                feedbackEl.className = 'text-emerald-400 font-bold whitespace-nowrap leading-none';
+                feedbackEl.className = 'text-emerald-300 font-bold whitespace-nowrap leading-none';
                 return;
             }
             const targetNoteObj = song.notes[state.currentNoteIndex];
@@ -1182,7 +1360,7 @@
             } else {
                 const feedbackEl = document.getElementById('tutorFeedbackText');
                 feedbackEl.textContent = `找黃光鍵 ${targetNoteObj.s}`;
-                feedbackEl.className = 'text-rose-400 font-bold whitespace-nowrap leading-none';
+                feedbackEl.className = 'text-rose-300 font-bold whitespace-nowrap leading-none';
             }
         }
 
@@ -1194,7 +1372,7 @@
             if (state.currentNoteIndex >= song.notes.length) state.currentNoteIndex = 0;
             state.isDemoPlaying = true;
             const demoBtn = document.getElementById('demoPlayBtn');
-            demoBtn.className = 'bg-rose-600 hover:bg-rose-500 text-white border border-rose-400 compact-btn font-bold rounded-lg transition-all flex items-center gap-0.5 shrink-0 shadow-[0_0_12px_rgba(225,29,72,0.45)]';
+            demoBtn.className = 'btn-demo-playing compact-btn font-bold rounded-lg transition-all flex items-center gap-0.5 shrink-0';
             demoBtn.textContent = '⏹ 停止';
             const beatMs = (60 / song.tempo) * 1000;
             let accumulatedDelay = 0;
@@ -1205,7 +1383,7 @@
                     state.currentNoteIndex = i; updateSheetTrackUI(); highlightCurrentGuideKey();
                     if (keyDef) {
                         noteOn(keyDef.midi, true);
-                        const stopTimer = setTimeout(() => { noteOff(keyDef.midi); }, durationMs * 0.85);
+                        const stopTimer = setTimeout(() => { noteOff(keyDef.midi, true); }, durationMs * 0.85);
                         state.demoTimers.push(stopTimer);
                     }
                 }, accumulatedDelay);
@@ -1221,10 +1399,15 @@
         function stopDemoPlayback(resetFeedback = true) {
             state.isDemoPlaying = false;
             state.demoTimers.forEach(t => clearTimeout(t)); state.demoTimers = [];
-            keyElementsMap.forEach((_, midi) => noteOff(midi));
+            keyElementsMap.forEach((_, midi) => noteOff(midi, true));
+            const song = SONG_LIBRARY[state.currentSongIndex];
             const demoBtn = document.getElementById('demoPlayBtn');
-            demoBtn.className = 'bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-600 compact-btn font-bold rounded-lg transition-all flex items-center gap-0.5 shrink-0';
-            demoBtn.textContent = '▶ 示範';
+            if (isFreePlaySong(song)) {
+                demoBtn.className = 'btn-demo-idle btn-disabled-soft compact-btn font-bold rounded-lg transition-all flex items-center gap-0.5 shrink-0';
+            } else {
+                demoBtn.className = 'btn-demo-idle compact-btn font-bold rounded-lg transition-all flex items-center gap-0.5 shrink-0';
+            }
+            demoBtn.textContent = '▶ 自動示範';
             if (resetFeedback) highlightCurrentGuideKey();
         }
 
@@ -1317,6 +1500,7 @@
 
         function setupPointerInteractions() {
             const container = document.getElementById('pianoKeysContainer');
+
             function getMidiAtPoint(clientX, clientY) {
                 const target = document.elementFromPoint(clientX, clientY);
                 if (!target) return null;
@@ -1324,72 +1508,112 @@
                 if (!keyEl || !container.contains(keyEl)) return null;
                 return parseInt(keyEl.dataset.midi, 10);
             }
+
+            // 全域首次觸控解鎖音訊（確保 Samsung / iPhone / LINE 瀏覽器 / Chrome 一碰就響）
+            ['touchstart', 'pointerdown', 'mousedown'].forEach(evtName => {
+                window.addEventListener(evtName, unlockAudioContextForMobile, { passive: true });
+            });
+
             container.addEventListener('pointerdown', (e) => {
                 if (e.pointerType === 'mouse' && e.button !== 0) return;
                 e.preventDefault();
+                unlockAudioContextForMobile();
+                try {
+                    if (e.target && e.target.hasPointerCapture && e.target.hasPointerCapture(e.pointerId)) {
+                        e.target.releasePointerCapture(e.pointerId);
+                    }
+                } catch (err) {}
+
                 tryAutoLandscape();
                 if (state.isDemoPlaying) stopDemoPlayback();
+
                 const midi = getMidiAtPoint(e.clientX, e.clientY);
                 state.activePointers.set(e.pointerId, { midi, x: e.clientX });
                 if (midi !== null) noteOn(midi);
             });
-            container.addEventListener('pointermove', (e) => {
+
+            window.addEventListener('pointermove', (e) => {
                 if (!state.activePointers.has(e.pointerId)) return;
-                e.preventDefault();
+                if (e.cancelable) e.preventDefault();
+
                 const prevInfo = state.activePointers.get(e.pointerId);
                 const prevMidi = prevInfo.midi;
                 const currentMidi = getMidiAtPoint(e.clientX, e.clientY);
+
                 if (currentMidi !== prevMidi) {
-                    if (prevMidi !== null) {
-                        let stillHeldByOther = false;
-                        state.activePointers.forEach((info, pid) => { if (pid !== e.pointerId && info.midi === prevMidi) stillHeldByOther = true; });
-                        if (!stillHeldByOther) noteOff(prevMidi);
-                    }
                     state.activePointers.set(e.pointerId, { midi: currentMidi, x: e.clientX });
+                    if (prevMidi !== null) noteOff(prevMidi);
                     if (currentMidi !== null) noteOn(currentMidi);
                 }
-            });
+            }, { passive: false });
+
             const handlePointerEnd = (e) => {
                 if (!state.activePointers.has(e.pointerId)) return;
                 const prevInfo = state.activePointers.get(e.pointerId);
                 const prevMidi = prevInfo.midi;
                 state.activePointers.delete(e.pointerId);
-                if (prevMidi !== null) {
-                    let stillHeldByOther = false;
-                    state.activePointers.forEach((info) => { if (info.midi === prevMidi) stillHeldByOther = true; });
-                    if (!stillHeldByOther) noteOff(prevMidi);
-                }
+                if (prevMidi !== null) noteOff(prevMidi);
             };
+
             window.addEventListener('pointerup', handlePointerEnd);
             window.addEventListener('pointercancel', handlePointerEnd);
+
+            window.addEventListener('blur', () => {
+                state.activePointers.clear();
+                state.pressedKeyboardCodes.clear();
+                keyElementsMap.forEach((_, midi) => noteOff(midi, true));
+            });
+
+            document.addEventListener('visibilitychange', () => {
+                if (document.visibilityState === 'visible') {
+                    unlockAudioContextForMobile();
+                } else {
+                    state.activePointers.clear();
+                    state.pressedKeyboardCodes.clear();
+                    keyElementsMap.forEach((_, midi) => noteOff(midi, true));
+                }
+            });
         }
 
         function setupKeyboardAndControls() {
-            const keyCodeToMidi = new Map();
-            KEY_DEFINITIONS.forEach(k => keyCodeToMidi.set(k.keyCode, k.midi));
-            function isTypingTarget(el) { return el && (['INPUT', 'TEXTAREA', 'SELECT'].includes((el.tagName || '').toUpperCase()) || el.isContentEditable); }
+            function isTypingTarget(el) {
+                return el && (['INPUT', 'TEXTAREA', 'SELECT'].includes((el.tagName || '').toUpperCase()) || el.isContentEditable);
+            }
+
             window.addEventListener('keydown', (e) => {
                 if (e.repeat || isTypingTarget(e.target)) return;
-                if (keyCodeToMidi.has(e.code)) {
+                if (KEYCODE_TO_MIDI.has(e.code)) {
                     e.preventDefault();
+                    unlockAudioContextForMobile();
                     if (state.isDemoPlaying) stopDemoPlayback();
-                    state.pressedKeyboardCodes.add(e.code); noteOn(keyCodeToMidi.get(e.code));
+                    state.pressedKeyboardCodes.add(e.code);
+                    noteOn(KEYCODE_TO_MIDI.get(e.code));
                 }
             });
+
             window.addEventListener('keyup', (e) => {
                 if (isTypingTarget(e.target)) return;
-                if (keyCodeToMidi.has(e.code)) {
-                    state.pressedKeyboardCodes.delete(e.code); noteOff(keyCodeToMidi.get(e.code));
+                if (KEYCODE_TO_MIDI.has(e.code)) {
+                    state.pressedKeyboardCodes.delete(e.code);
+                    noteOff(KEYCODE_TO_MIDI.get(e.code));
                 }
             });
+
             document.querySelectorAll('.preset-btn').forEach(btn => {
                 btn.addEventListener('click', () => {
+                    unlockAudioContextForMobile();
                     const presetKey = btn.dataset.preset; state.currentPreset = presetKey;
-                    document.querySelectorAll('.preset-btn').forEach(b => { b.classList.remove('btn-glow-active'); b.classList.add('bg-slate-800/80', 'text-slate-200'); });
-                    btn.classList.add('btn-glow-active'); btn.classList.remove('bg-slate-800/80', 'text-slate-200');
+                    document.querySelectorAll('.preset-btn').forEach(b => {
+                        b.classList.remove('btn-glow-active');
+                        b.classList.add('btn-preset-idle');
+                    });
+                    btn.classList.add('btn-glow-active');
+                    btn.classList.remove('btn-preset-idle');
                 });
             });
+
             document.getElementById('masterVolume').addEventListener('input', (e) => {
+                unlockAudioContextForMobile();
                 if (state.masterGain) state.masterGain.gain.setValueAtTime(parseFloat(e.target.value), state.audioCtx.currentTime);
             });
         }
@@ -1397,16 +1621,22 @@
         function updateActiveNotesDisplay() {
             const el = document.getElementById('activeNotesDisplay');
             if (!el) return;
-            if (state.activeVoices.size === 0) {
+            const activeMidis = [];
+            state.activeVoices.forEach((voices, midi) => {
+                if (voices && voices.length > 0) activeMidis.push(midi);
+            });
+
+            if (activeMidis.length === 0) {
                 el.textContent = '待機中';
-                el.className = 'text-[11px] lg:text-xs font-mono-tech font-bold text-slate-500 leading-none';
+                el.className = 'text-[11px] lg:text-xs font-mono-tech font-bold text-slate-400 leading-none';
                 return;
             }
-            const sols = Array.from(state.activeVoices.keys()).map(midi => {
+            activeMidis.sort((a, b) => a - b);
+            const sols = activeMidis.map(midi => {
                 const found = KEY_DEFINITIONS.find(k => k.midi === midi);
                 return found ? found.solfege : '';
             }).filter(Boolean);
-            el.textContent = sols.join(' ') || '待機中';
+            el.textContent = sols.join(' + ') || '待機中';
             el.className = 'text-[11px] lg:text-xs font-mono-tech font-bold text-emerald-400 leading-none';
         }
 
@@ -1504,10 +1734,6 @@
             window.visualViewport.addEventListener('scroll', checkZoom);
         }
 
-        function isMobilePhone() {
-            return /Android|iPhone|iPod|SM-|Galaxy/i.test(navigator.userAgent);
-        }
-
         function tryAutoLandscape() {
             try {
                 if (screen && screen.orientation && typeof screen.orientation.lock === 'function') {
@@ -1523,33 +1749,22 @@
             initTutorSystem();
             initVisualizer();
             setupZoomGuard();
-            tryAutoLandscape();
 
-            document.getElementById('dismissPortraitModalBtn')?.addEventListener('click', () => {
+            const welcomeModal = document.getElementById('welcomeGuideModal');
+            const startBtn = document.getElementById('startPlayModalBtn');
+            const openHelpBtn = document.getElementById('openHelpBtn');
+
+            startBtn?.addEventListener('click', () => {
+                unlockAudioContextForMobile();
                 tryAutoLandscape();
-                document.getElementById('portraitPromptModal').classList.add('hidden-modal');
-                state.dismissedPortraitModal = true;
+                welcomeModal.classList.add('hidden-modal');
             });
 
-            function checkOrientation() {
-                tryAutoLandscape();
-                const isPortrait = window.innerHeight > window.innerWidth;
-                if ((isPortrait || isMobilePhone()) && !state.dismissedPortraitModal && isPortrait) {
-                    document.getElementById('portraitPromptModal').classList.remove('hidden-modal');
-                } else if (!isPortrait) {
-                    document.getElementById('portraitPromptModal').classList.add('hidden-modal');
-                }
-            }
+            openHelpBtn?.addEventListener('click', () => {
+                welcomeModal.classList.remove('hidden-modal');
+            });
 
-            if (isMobilePhone() && window.innerHeight > window.innerWidth) {
-                document.getElementById('portraitPromptModal').classList.remove('hidden-modal');
-            }
-
-            window.addEventListener('resize', checkOrientation);
-            window.addEventListener('orientationchange', checkOrientation);
-            setTimeout(checkOrientation, 250);
-
-            if (/Line/i.test(navigator.userAgent) && window.innerHeight > window.innerWidth) {
+            if (/Line/i.test(navigator.userAgent)) {
                 document.getElementById('lineBrowserBanner')?.classList.remove('hidden');
             }
             document.getElementById('closeLineBannerBtn')?.addEventListener('click', () => {
