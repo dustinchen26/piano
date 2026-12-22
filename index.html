@@ -460,7 +460,7 @@
             <div class="space-y-2 text-xs sm:text-sm text-slate-200 leading-relaxed">
                 <div class="p-2.5 rounded-xl bg-slate-800/90 border border-slate-700">
                     <div class="font-bold text-amber-300 mb-0.5">1️⃣ 最上方選單：決定自己彈或自動彈</div>
-                    <p class="text-slate-300">在最上方「<span class="text-white font-bold">琴譜</span>」下拉選單切換「<span class="text-emerald-300 font-bold">自由彈奏</span>」或內建歌曲（給愛麗絲、小星星、小幸運）。選曲後可按「<span class="text-emerald-300 font-bold">▶ 示範</span>」自動播放，或看「<span class="text-amber-300 font-bold">💡 亮燈</span>」提示跟彈。</p>
+                    <p class="text-slate-300">在最上方「<span class="text-white font-bold">琴譜</span>」下拉選單切換「<span class="text-emerald-300 font-bold">自由彈奏</span>」或內建歌曲（給愛麗絲、小星星、小幸運、聖誕歌）。選曲後可按「<span class="text-emerald-300 font-bold">▶ 示範</span>」自動播放，或看「<span class="text-amber-300 font-bold">💡 亮燈</span>」提示跟彈。</p>
                 </div>
 
                 <div class="p-2.5 rounded-xl bg-slate-800/90 border border-slate-700">
@@ -672,7 +672,7 @@
             {
                 id: 'fur-elise',
                 title: '給愛麗絲',
-                tempo: 135,
+                tempo: 66,
                 notes: [
                     { n: 'E5',  s: '3•',  d: 0.5 }, { n: 'D#5', s: '#2•', d: 0.5 },
                     { n: 'E5',  s: '3•',  d: 0.5 }, { n: 'D#5', s: '#2•', d: 0.5 },
@@ -697,7 +697,7 @@
             {
                 id: 'twinkle-star',
                 title: '小星星',
-                tempo: 110,
+                tempo: 100,
                 notes: [
                     { n: 'C4', s: '1', d: 1 }, { n: 'C4', s: '1', d: 1 },
                     { n: 'G4', s: '5', d: 1 }, { n: 'G4', s: '5', d: 1 },
@@ -728,7 +728,7 @@
             {
                 id: 'little-happiness',
                 title: '小幸運',
-                tempo: 80,
+                tempo: 79,
                 phrases: [
                     '我聽見雨滴落在青青草地',
                     '我聽見遠方下課鐘聲響起',
@@ -902,6 +902,27 @@
                     { n: 'C5', s: '1•', d: 1.5, l: '—' }
                 ]
             }
+            ,{
+                id: 'jingle-bells',
+                title: '🎄 聖誕歌（鈴兒響叮噹）',
+                tempo: 112,
+                phrases: ['叮叮噹叮叮噹鈴聲多響亮你看他不避風霜面容多麼慈祥','叮叮噹叮叮噹鈴聲多響亮他給我們帶來幸福大家喜洋洋'],
+                notes: [
+                    { n: 'E4', s: '3', d: 1, l: '叮' }, { n: 'E4', s: '3', d: 1, l: '叮' }, { n: 'E4', s: '3', d: 2, l: '噹' }, { n: 'E4', s: '3', d: 1, l: '叮' },
+                    { n: 'E4', s: '3', d: 1, l: '叮' }, { n: 'E4', s: '3', d: 2, l: '噹' }, { n: 'E4', s: '3', d: 1, l: '鈴' }, { n: 'G4', s: '5', d: 1, l: '聲' },
+                    { n: 'C4', s: '1', d: 1, l: '多' }, { n: 'D4', s: '2', d: 1, l: '響' }, { n: 'E4', s: '3', d: 3, l: '亮' }, { n: 'F4', s: '4', d: 1, l: '你' },
+                    { n: 'F4', s: '4', d: 1, l: '看' }, { n: 'F4', s: '4', d: 1, l: '他' }, { n: 'F4', s: '4', d: 1, l: '不' }, { n: 'E4', s: '3', d: 1, l: '避' },
+                    { n: 'E4', s: '3', d: 1, l: '風' }, { n: 'E4', s: '3', d: 2, l: '霜' }, { n: 'E4', s: '3', d: 1, l: '面' }, { n: 'D4', s: '2', d: 1, l: '容' },
+                    { n: 'D4', s: '2', d: 1, l: '多' }, { n: 'E4', s: '3', d: 1, l: '麼' }, { n: 'D4', s: '2', d: 1, l: '慈' }, { n: 'G4', s: '5', d: 3, l: '祥' },
+                    { n: 'E4', s: '3', d: 1, l: '叮' }, { n: 'E4', s: '3', d: 1, l: '叮' }, { n: 'E4', s: '3', d: 2, l: '噹' }, { n: 'E4', s: '3', d: 1, l: '叮' },
+                    { n: 'E4', s: '3', d: 1, l: '叮' }, { n: 'E4', s: '3', d: 2, l: '噹' }, { n: 'E4', s: '3', d: 1, l: '鈴' }, { n: 'G4', s: '5', d: 1, l: '聲' },
+                    { n: 'C4', s: '1', d: 1, l: '多' }, { n: 'D4', s: '2', d: 1, l: '響' }, { n: 'E4', s: '3', d: 3, l: '亮' }, { n: 'F4', s: '4', d: 1, l: '他' },
+                    { n: 'F4', s: '4', d: 1, l: '給' }, { n: 'F4', s: '4', d: 1, l: '我' }, { n: 'F4', s: '4', d: 1, l: '們' }, { n: 'E4', s: '3', d: 1, l: '帶' },
+                    { n: 'E4', s: '3', d: 1, l: '來' }, { n: 'E4', s: '3', d: 1, l: '幸' }, { n: 'E4', s: '3', d: 2, l: '福' }, { n: 'G4', s: '5', d: 1, l: '大' },
+                    { n: 'G4', s: '5', d: 1, l: '家' }, { n: 'F4', s: '4', d: 1, l: '喜' }, { n: 'D4', s: '2', d: 1, l: '洋' }, { n: 'C4', s: '1', d: 4, l: '洋' }
+                ]
+            }
+
         ];
 
         function isFreePlaySong(song) {
@@ -1344,7 +1365,7 @@
             const keyDef = NOTE_NAME_TO_DEF.get(targetNoteObj.n);
             if (keyDef) {
                 const keyEl = keyElementsMap.get(keyDef.midi);
-                if (keyEl) keyEl.classList.add('guide-target');
+                if (keyEl) keyEl.classList.add('guide-target'); (targetNoteObj.c||[]).forEach(cn=>{const cd=NOTE_NAME_TO_DEF.get(cn); const ce=cd&&keyElementsMap.get(cd.midi); if(ce) ce.classList.add('guide-target');});
                 feedbackEl.textContent = `按黃光鍵 ${targetNoteObj.s}`;
                 feedbackEl.className = 'text-amber-300 font-bold whitespace-nowrap leading-none';
             }
@@ -1382,7 +1403,7 @@
                     if (!state.isDemoPlaying) return;
                     state.currentNoteIndex = i; updateSheetTrackUI(); highlightCurrentGuideKey();
                     if (keyDef) {
-                        noteOn(keyDef.midi, true);
+                        noteOn(keyDef.midi, true); (noteItem.c||[]).forEach(cn=>{const cd=NOTE_NAME_TO_DEF.get(cn); if(cd){noteOn(cd.midi,true); state.demoTimers.push(setTimeout(()=>noteOff(cd.midi,true),durationMs*0.92));}});
                         const stopTimer = setTimeout(() => { noteOff(keyDef.midi, true); }, durationMs * 0.85);
                         state.demoTimers.push(stopTimer);
                     }
