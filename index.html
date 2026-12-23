@@ -664,7 +664,7 @@
         const SONG_LIBRARY = [
             {
                 id: 'free-play',
-                title: '🎹 自由彈奏（自己彈）',
+                title: '🎹 自由彈奏',
                 isFreePlay: true,
                 tempo: 110,
                 notes: []
@@ -904,7 +904,7 @@
             }
             ,{
                 id: 'jingle-bells',
-                title: '🎄 聖誕歌（鈴兒響叮噹）',
+                title: '🎄 聖誕歌',
                 tempo: 112,
                 phrases: ['叮叮噹叮叮噹','鈴聲多響亮','你看他不避風霜','面容多麼慈祥','叮叮噹叮叮噹','鈴聲多響亮','他給我們帶來幸福','大家喜洋洋'],
                 notes: [
@@ -1852,6 +1852,31 @@ header button{font-size:clamp(14px,2vw,18px)!important;min-height:32px!important
 #welcomeGuideModal>div>*{grid-column:1}
 #welcomeGuideModal>div>div:nth-child(6){grid-column:2;grid-row:1/6;margin:0 0 10px!important;text-align:left}
 #startPlayModalBtn{grid-column:2}
+}
+
+.tutor-bar>div{flex-wrap:nowrap!important}
+.tutor-bar>div>div:first-child{flex:0 0 auto!important;overflow:visible!important}
+.tutor-bar>div>div:last-child{flex:1 1 auto!important;justify-content:flex-end;min-width:0}
+#songSelector{flex:0 0 auto!important;width:11em!important;min-width:11em!important}
+.compact-btn{flex:0 0 auto!important}
+#demoPlayBtn,#toggleGuideBtn,#resetSongBtn{flex:0 0 auto!important}
+.preset-btn{flex:0 0 auto!important;white-space:nowrap}
+@media(orientation:landscape) and (max-height:560px){
+ .tutor-bar label,.compact-btn,#songSelector{font-size:15px!important}
+ #songSelector{width:10.5em!important;min-width:10.5em!important}
+ #tutorFeedbackText{font-size:15px!important}
+ .control-panel-grid> :nth-child(1){grid-column:span 6!important}
+ .control-panel-grid> :nth-child(2){grid-column:span 6!important}
+ .preset-btn{font-size:15px!important;padding:2px 6px!important}
+}
+
+@media(orientation:landscape) and (max-height:560px){
+#welcomeGuideModal>div{align-content:center!important;row-gap:3px!important}
+#welcomeGuideModal>div>div:nth-child(2){font-size:min(5vw,9dvh,44px)!important}
+#welcomeGuideModal>div>div:nth-child(3){font-size:min(4.5vw,8dvh,38px)!important}
+#welcomeGuideModal p{font-size:min(2.6vw,4.5dvh,19px)!important;margin:3px 0 0!important}
+#welcomeGuideModal>div>div:nth-child(6){font-size:min(3vw,5.2dvh,23px)!important;line-height:1.4!important;padding:14px 18px!important;align-self:center}
+#welcomeGuideModal #startPlayModalBtn{grid-column:2!important;grid-row:6!important;width:100%!important;font-size:min(3vw,5dvh,24px)!important;padding:12px!important}
 }
 </style>
 <canvas id="xmasSnow"></canvas><div id="xmasLights"></div>
