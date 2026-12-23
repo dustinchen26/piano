@@ -1,0 +1,1799 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="mobile-web-app-capable" content="yes">
+    <title>For Winny電子琴~by Dustin</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --safe-top: env(safe-area-inset-top, 0px);
+            --safe-bottom: env(safe-area-inset-bottom, 0px);
+            --safe-left: env(safe-area-inset-left, 0px);
+            --safe-right: env(safe-area-inset-right, 0px);
+        }
+
+        * {
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-touch-callout: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
+            height: -webkit-fill-available;
+            height: 100%;
+            height: 100dvh;
+            touch-action: manipulation;
+        }
+
+        body {
+            width: 100%;
+            min-height: 100vh;
+            min-height: -webkit-fill-available;
+            min-height: 100dvh;
+            margin: 0;
+            background-color: #090d16;
+            font-family: 'Noto Sans TC', sans-serif;
+            line-height: 1.1;
+            background: radial-gradient(circle at top, #1e293b 0%, #090d16 100%);
+            color: #f8fafc;
+            touch-action: manipulation;
+            overflow-x: hidden;
+            overflow-y: auto;
+            padding-top: max(2px, var(--safe-top));
+            padding-bottom: max(2px, var(--safe-bottom));
+            padding-left: max(2px, var(--safe-left));
+            padding-right: max(2px, var(--safe-right));
+            justify-content: flex-start;
+        }
+
+        .font-mono-tech { font-family: 'JetBrains Mono', monospace; }
+
+        .wood-trim {
+            background: repeating-linear-gradient(90deg, #2a1409 0px, #3a1c0d 4px, #241006 8px, #42200f 14px);
+            box-shadow: inset 0 0 15px rgba(0,0,0,0.8);
+        }
+
+        .synth-chassis {
+            background: linear-gradient(180deg, #1f2937 0%, #111827 40%, #0b0f19 100%);
+            box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.85), inset 0 1px 1px rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .felt-strip {
+            height: 3px;
+            background: linear-gradient(180deg, #7f1d1d 0%, #dc2626 50%, #450a0a 100%);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+            flex-shrink: 0;
+        }
+
+        .piano-bed {
+            position: relative;
+            background: #05070a;
+            padding: 0 2px 4px 2px;
+            border-radius: 0 0 12px 12px;
+            box-shadow: inset 0 8px 16px rgba(0, 0, 0, 0.9);
+            flex: 1 1 auto;
+            min-height: 220px;
+            touch-action: none;
+        }
+
+        .piano-bed * { touch-action: none; }
+
+        .key-white {
+            position: relative;
+            flex: 1;
+            min-width: 0;
+            height: 100%;
+            background: linear-gradient(180deg, #e2e8f0 0%, #ffffff 12%, #f8fafc 88%, #cbd5e1 100%);
+            border: 1px solid #94a3b8;
+            border-top: none;
+            border-radius: 0 0 7px 7px;
+            margin: 0 1px;
+            cursor: pointer;
+            transform-origin: top center;
+            transition: transform 0.04s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.04s ease, background 0.05s ease;
+            box-shadow: 0 5px 0 #94a3b8, 0 7px 10px rgba(0, 0, 0, 0.5), inset 0 -4px 6px rgba(255, 255, 255, 0.9);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            align-items: center;
+            padding-bottom: 7px;
+            z-index: 1;
+        }
+
+        .key-white:hover {
+            background: linear-gradient(180deg, #f1f5f9 0%, #ffffff 15%, #f0f9ff 90%, #bae6fd 100%);
+        }
+
+        .key-white.guide-target {
+            background: linear-gradient(180deg, #fef3c7 0%, #fde68a 35%, #fbbf24 90%, #f59e0b 100%) !important;
+            border-color: #fbbf24 !important;
+            box-shadow: 0 5px 0 #d97706, 0 0 22px rgba(251, 191, 36, 0.85), inset 0 -4px 8px rgba(255, 255, 255, 0.9) !important;
+        }
+
+        .key-white.active {
+            transform: perspective(600px) rotateX(-3.5deg) translateY(4px);
+            background: linear-gradient(180deg, #bae6fd 0%, #e0f2fe 25%, #7dd3fc 90%, #38bdf8 100%) !important;
+            box-shadow: 0 2px 0 #0284c7, 0 0 22px rgba(56, 189, 248, 0.85), inset 0 2px 8px rgba(2, 132, 199, 0.35) !important;
+            border-color: #38bdf8 !important;
+        }
+
+        .key-black {
+            position: absolute;
+            top: 0;
+            height: 58%;
+            background: linear-gradient(180deg, #334155 0%, #1e293b 15%, #0f172a 85%, #020617 100%);
+            border: 1px solid #020617;
+            border-top: none;
+            border-radius: 0 0 5px 5px;
+            cursor: pointer;
+            transform-origin: top center;
+            transition: transform 0.04s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.04s ease, background 0.05s ease;
+            box-shadow: 0 4px 0 #020617, 0 7px 10px rgba(0, 0, 0, 0.75), inset 0 1px 2px rgba(255, 255, 255, 0.25), inset 0 -3px 4px rgba(255, 255, 255, 0.1);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            align-items: center;
+            padding-bottom: 5px;
+            z-index: 10;
+        }
+
+        .key-black:hover {
+            background: linear-gradient(180deg, #475569 0%, #1e293b 20%, #0f172a 90%, #020617 100%);
+        }
+
+        .key-black.guide-target {
+            background: linear-gradient(180deg, #fcd34d 0%, #f59e0b 35%, #d97706 85%, #92400e 100%) !important;
+            border-color: #fde68a !important;
+            box-shadow: 0 4px 0 #78350f, 0 0 20px rgba(251, 191, 36, 0.95), inset 0 1px 4px rgba(255, 255, 255, 0.7) !important;
+        }
+
+        .key-black.active {
+            transform: perspective(500px) rotateX(-4.5deg) translateY(3px);
+            background: linear-gradient(180deg, #38bdf8 0%, #0284c7 30%, #0369a1 85%, #0c4a6e 100%) !important;
+            box-shadow: 0 2px 0 #082f49, 0 0 20px rgba(56, 189, 248, 0.95), inset 0 1px 4px rgba(255, 255, 255, 0.6) !important;
+            border-color: #7dd3fc !important;
+        }
+
+        .solfege-wrap {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            line-height: 1;
+            pointer-events: none;
+        }
+        .solfege-dot-top {
+            height: 6px;
+            font-size: 9px;
+            line-height: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .solfege-dot-bottom {
+            height: 6px;
+            font-size: 9px;
+            line-height: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .solfege-num {
+            line-height: 1;
+        }
+
+        @media (min-width: 1024px) {
+            .solfege-dot-top, .solfege-dot-bottom {
+                height: 9px;
+                font-size: 12px;
+                line-height: 9px;
+            }
+        }
+
+        /* 琴鍵上方選項與簡譜方框：清晰高對比設計 */
+        .compact-btn {
+            font-size: 12px;
+            line-height: 1.1;
+            padding: 4px 9px;
+            min-height: 28px;
+            white-space: nowrap;
+        }
+        @media (min-width: 1024px) {
+            .compact-btn {
+                font-size: 14px;
+                line-height: 1.15;
+                padding: 5px 12px;
+                min-height: 32px;
+            }
+        }
+
+        .compact-select {
+            font-size: 12px;
+            line-height: 1.1;
+            padding: 4px 8px;
+            min-height: 28px;
+            white-space: nowrap;
+        }
+        @media (min-width: 1024px) {
+            .compact-select {
+                font-size: 14px;
+                line-height: 1.15;
+                padding: 5px 10px;
+                min-height: 32px;
+            }
+        }
+
+        /* 高對比按鈕配色 */
+        .btn-preset-idle {
+            background: linear-gradient(180deg, #334155 0%, #1e293b 100%);
+            color: #f1f5f9;
+            border: 1px solid #64748b;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.35);
+        }
+        .btn-preset-idle:hover {
+            background: linear-gradient(180deg, #475569 0%, #334155 100%);
+            border-color: #94a3b8;
+        }
+
+        .btn-glow-active {
+            background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%);
+            color: #ffffff;
+            border: 1px solid #7dd3fc;
+            box-shadow: 0 0 14px rgba(14, 165, 233, 0.65);
+        }
+
+        .btn-amber-idle {
+            background: linear-gradient(180deg, #475569 0%, #334155 100%);
+            color: #fde68a;
+            border: 1px solid #f59e0b;
+        }
+        .btn-amber-idle:hover {
+            background: linear-gradient(180deg, #64748b 0%, #475569 100%);
+        }
+
+        .btn-amber-active {
+            background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);
+            color: #ffffff;
+            border: 1px solid #fef08a;
+            box-shadow: 0 0 14px rgba(245, 158, 11, 0.65);
+        }
+
+        .btn-demo-idle {
+            background: linear-gradient(135deg, #059669 0%, #0d9488 100%);
+            color: #ffffff;
+            border: 1px solid #6ee7b7;
+            box-shadow: 0 2px 8px rgba(16, 185, 129, 0.35);
+        }
+        .btn-demo-idle:hover {
+            background: linear-gradient(135deg, #10b981 0%, #14b8a6 100%);
+        }
+
+        .btn-demo-playing {
+            background: linear-gradient(135deg, #e11d48 0%, #be123c 100%);
+            color: #ffffff;
+            border: 1px solid #fda4af;
+            box-shadow: 0 0 14px rgba(225, 29, 72, 0.65);
+        }
+
+        .btn-reset-bright {
+            background: linear-gradient(180deg, #4f46e5 0%, #3730a3 100%);
+            color: #e0e7ff;
+            border: 1px solid #818cf8;
+        }
+        .btn-reset-bright:hover {
+            background: linear-gradient(180deg, #6366f1 0%, #4338ca 100%);
+        }
+
+        .btn-disabled-soft {
+            opacity: 0.45;
+            cursor: not-allowed;
+            filter: grayscale(40%);
+        }
+
+        .sheet-note-box {
+            flex: 0 0 auto;
+            width: 48px;
+            height: 40px;
+            line-height: 1.1;
+            border-radius: 7px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease, color 0.14s ease;
+            cursor: pointer;
+        }
+
+        @media (min-width: 1024px) {
+            .sheet-note-box {
+                width: 64px;
+                height: 54px;
+            }
+        }
+
+        .guide-dot {
+            display: none;
+            width: 8px;
+            height: 8px;
+            border-radius: 9999px;
+            background-color: #ef4444;
+            box-shadow: 0 0 8px #ef4444;
+            margin-bottom: 3px;
+            animation: bounceDot 0.65s infinite alternate;
+        }
+
+        .guide-target .guide-dot { display: block; }
+
+        @keyframes bounceDot {
+            from { transform: translateY(0) scale(0.95); }
+            to { transform: translateY(-4px) scale(1.15); }
+        }
+
+        .no-scrollbar::-webkit-scrollbar { height: 3px; }
+        .no-scrollbar::-webkit-scrollbar-track { background: #0f172a; }
+        .no-scrollbar::-webkit-scrollbar-thumb { background: #475569; border-radius: 9999px; }
+
+        input[type="range"] {
+            -webkit-appearance: none; appearance: none; background: transparent; cursor: pointer; height: 18px; padding: 0;
+        }
+        input[type="range"]::-webkit-slider-runnable-track { height: 5px; background: #475569; border-radius: 3px; }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none; appearance: none; width: 15px; height: 15px; border-radius: 50%;
+            background: #38bdf8; margin-top: -5px; box-shadow: 0 0 8px rgba(56, 189, 248, 0.8); border: 2px solid #ffffff;
+        }
+        input[type="range"]::-moz-range-track { height: 5px; background: #475569; border-radius: 3px; }
+        input[type="range"]::-moz-range-thumb {
+            width: 15px; height: 15px; border-radius: 50%; background: #38bdf8; border: 2px solid #ffffff;
+            box-shadow: 0 0 8px rgba(56, 189, 248, 0.8);
+        }
+
+        .hidden-modal { display: none !important; }
+
+        .ktv-char {
+            font-family: 'Noto Sans TC', sans-serif;
+            font-weight: 900;
+            font-size: 20px;
+            line-height: 1.1;
+            display: inline-block;
+            transition: color 0.14s ease, transform 0.14s ease, text-shadow 0.14s ease;
+            white-space: nowrap;
+        }
+
+        @media (min-width: 1024px) {
+            .ktv-char { font-size: 28px; line-height: 1.15; }
+        }
+
+        .ktv-past { color: rgba(148, 163, 184, 0.45); }
+        .ktv-upcoming { color: #f8fafc; }
+        .ktv-active-char {
+            color: #facc15;
+            transform: translateY(-2px) scale(1.15);
+            text-shadow: 0 0 14px rgba(250, 204, 21, 0.95), 0 0 24px rgba(251, 146, 60, 0.6);
+        }
+
+        /* 橫向模式：自適應剩餘高度，確保手機橫放時完整顯示 */
+        @media (orientation: landscape) and (max-height: 760px) {
+            html, body { overflow: hidden; }
+            body {
+                height: 100dvh; min-height: 100dvh;
+                padding-top: max(1px, var(--safe-top));
+                padding-bottom: max(1px, var(--safe-bottom));
+                padding-left: max(2px, var(--safe-left));
+                padding-right: max(2px, var(--safe-right));
+            }
+            #lineBrowserBanner { display: none !important; }
+            main { flex: 1 1 auto; min-height: 0; width: 100%; max-width: none; display: flex; flex-direction: column; }
+            .synth-chassis { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; border-radius: 10px; }
+            header { display: none !important; }
+
+            .tutor-bar {
+                padding: 2px 5px !important;
+                gap: 2px !important;
+                line-height: 1.1 !important;
+                flex-shrink: 0;
+            }
+            .tutor-bar .compact-btn,
+            .tutor-bar .compact-select {
+                font-size: 12px !important;
+                line-height: 1.1 !important;
+                padding: 2px 7px !important;
+                min-height: 24px !important;
+            }
+            .tutor-bar .sheet-scroll-box { padding: 1px 2px !important; }
+            .tutor-bar .sheet-note-box { width: 40px; height: 30px; }
+
+            .control-panel-grid {
+                display: grid !important;
+                grid-template-columns: repeat(12, minmax(0, 1fr)) !important;
+                gap: 4px !important;
+                padding: 2px 5px !important;
+                line-height: 1.1 !important;
+                border-bottom: 1px solid rgba(255,255,255,0.1);
+                flex-shrink: 0;
+            }
+            .control-panel-grid > :nth-child(1) { grid-column: span 5; padding: 1px 3px; }
+            .control-panel-grid > :nth-child(2) { grid-column: span 7; min-height: 34px; }
+            .control-panel-grid .ktv-char { font-size: 18px !important; line-height: 1.1 !important; }
+
+            .keys-section { flex: 1 1 auto; min-height: 0; }
+            .piano-bed { height: 100% !important; min-height: 140px; padding: 0 2px 2px 2px !important; border-radius: 0 0 8px 8px; }
+            footer { display: none !important; }
+        }
+
+        @media (orientation: portrait) {
+            .piano-bed { min-height: 340px; }
+            footer { display: none !important; }
+        }
+    </style>
+</head>
+<body class="flex flex-col items-center">
+
+    <button id="resetZoomBtn" class="hidden fixed top-2 right-2 z-50 px-2.5 py-1 rounded-lg bg-rose-600 text-white text-xs font-bold shadow-lg border border-rose-300">
+        🔍 還原縮放
+    </button>
+
+    <div id="lineBrowserBanner" class="hidden w-full mb-0.5 px-2.5 py-1 rounded-lg bg-amber-500/20 border border-amber-400/50 text-amber-100 text-xs flex items-center justify-between gap-2 shrink-0">
+        <span class="truncate">🔊 若在 LINE 內無聲，請確認手機未開靜音，或點右下角「⋮」用外部瀏覽器開啟。</span>
+        <button id="closeLineBannerBtn" class="text-amber-200 hover:text-white font-bold shrink-0 px-1">✕</button>
+    </div>
+
+    <!-- 開場操作教學與音訊啟動視窗（一打開網頁即顯示） -->
+    <div id="welcomeGuideModal" class="fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-3 sm:p-5">
+        <div class="w-full max-w-md rounded-2xl bg-slate-900 border border-sky-400/40 shadow-2xl p-4 sm:p-6 text-left flex flex-col gap-3">
+            <div class="flex items-center gap-2.5 border-b border-slate-700/80 pb-2.5">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-400 to-indigo-600 flex items-center justify-center text-lg shadow">
+                    🎹
+                </div>
+                <div>
+                    <h2 class="text-base sm:text-lg font-black text-white leading-tight">歡迎使用 For Winny 電子琴</h2>
+                    <p class="text-xs text-sky-300">支援手機多指觸控和弦與自動示範彈奏</p>
+                </div>
+            </div>
+
+            <div class="space-y-2 text-xs sm:text-sm text-slate-200 leading-relaxed">
+                <div class="p-2.5 rounded-xl bg-slate-800/90 border border-slate-700">
+                    <div class="font-bold text-amber-300 mb-0.5">1️⃣ 最上方選單：決定自己彈或自動彈</div>
+                    <p class="text-slate-300">在最上方「<span class="text-white font-bold">琴譜</span>」下拉選單切換「<span class="text-emerald-300 font-bold">自由彈奏</span>」或內建歌曲（給愛麗絲、小星星、小幸運、聖誕歌）。選曲後可按「<span class="text-emerald-300 font-bold">▶ 示範</span>」自動播放，或看「<span class="text-amber-300 font-bold">💡 亮燈</span>」提示跟彈。</p>
+                </div>
+
+                <div class="p-2.5 rounded-xl bg-slate-800/90 border border-slate-700">
+                    <div class="font-bold text-sky-300 mb-0.5">2️⃣ 第二排選單：切換曲風音色</div>
+                    <p class="text-slate-300">可隨時切換 <span class="text-white font-bold">鋼琴、電鋼琴、管風琴、8-Bit</span> 四種音色，支援多指同時按壓彈出和弦。</p>
+                </div>
+
+                <div class="p-2.5 rounded-xl bg-amber-500/15 border border-amber-400/40 text-amber-100">
+                    <div class="font-bold text-amber-300 mb-0.5">🔊 手機聲音小提醒（iPhone / Samsung / LINE）</div>
+                    <p>請先調高媒體音量；若使用 <span class="font-bold text-white">iPhone</span>，請確認機身左側<span class="font-bold text-white">靜音開關已關閉（切勿切到靜音模式）</span>。</p>
+                </div>
+            </div>
+
+            <button id="startPlayModalBtn" class="w-full py-2.5 px-5 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white font-black text-sm sm:text-base shadow-lg shadow-sky-500/30 border border-sky-300 transition-all cursor-pointer">
+                🔊 我知道了，啟動音效並開始彈奏！
+            </button>
+        </div>
+    </div>
+
+    <header class="w-full flex flex-wrap items-center justify-between gap-1.5 mb-1 px-1 sm:px-2 shrink-0">
+        <div class="flex items-center gap-2">
+            <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-gradient-to-br from-sky-400 to-indigo-600 flex items-center justify-center shadow-md shrink-0">
+                <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2M9 10l12-3"/>
+                </svg>
+            </div>
+            <div class="flex items-baseline gap-1.5">
+                <h1 class="text-sm sm:text-lg font-black tracking-wide bg-clip-text text-transparent bg-gradient-to-r from-white via-sky-200 to-indigo-300 whitespace-nowrap">
+                    For Winny電子琴
+                </h1>
+                <span class="text-[11px] text-slate-300 whitespace-nowrap">~by Dustin</span>
+            </div>
+        </div>
+
+        <div class="flex items-center gap-2 bg-slate-800/90 border border-slate-600 px-2.5 py-0.5 rounded-lg">
+            <button id="openHelpBtn" class="text-xs px-2 py-0.5 rounded-md bg-sky-600 hover:bg-sky-500 text-white font-bold border border-sky-300 whitespace-nowrap">
+                ❓ 說明
+            </button>
+
+            <div class="flex items-center gap-1">
+                <span class="text-xs text-slate-200 font-bold hidden sm:inline whitespace-nowrap">音量</span>
+                <input type="range" id="masterVolume" min="0" max="1" step="0.01" value="0.85" class="w-16 sm:w-24">
+            </div>
+
+            <span id="audioStatusBadge" class="hidden md:inline-flex items-center gap-1.5 text-xs px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-200 border border-amber-400/50 whitespace-nowrap">
+                <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+                點擊啟動音效
+            </span>
+        </div>
+    </header>
+
+    <main class="w-full flex-1 flex flex-col justify-start">
+        <div class="synth-chassis rounded-2xl overflow-hidden flex flex-col flex-1">
+
+            <!-- 第一層（最上方）：琴譜選擇（自由彈奏 vs. 自動彈奏示範 / 亮燈跟彈） -->
+            <div class="tutor-bar bg-slate-900 border-b border-slate-700 px-1.5 sm:px-3 py-1.5 flex flex-col gap-1 shrink-0">
+                <div class="flex flex-wrap items-center justify-between gap-1">
+                    <div class="flex flex-nowrap items-center gap-1.5 overflow-x-auto no-scrollbar">
+                        <label for="songSelector" class="text-xs lg:text-sm font-black text-amber-300 whitespace-nowrap shrink-0 leading-none">🎼 琴譜：</label>
+                        <select id="songSelector" class="bg-slate-800 border-2 border-amber-400 text-white compact-select font-bold rounded-lg focus:outline-none focus:border-sky-400 cursor-pointer shrink-0 shadow">
+                        </select>
+
+                        <button id="demoPlayBtn" class="btn-demo-idle compact-btn font-bold rounded-lg transition-all flex items-center gap-0.5 shrink-0">
+                            ▶ 自動示範
+                        </button>
+
+                        <button id="toggleGuideBtn" class="btn-amber-idle compact-btn font-bold rounded-lg transition-all flex items-center gap-0.5 shrink-0">
+                            💡 亮燈：關
+                        </button>
+
+                        <button id="resetSongBtn" class="btn-reset-bright compact-btn font-bold rounded-lg transition-all shrink-0">
+                            ↺ 重來
+                        </button>
+                    </div>
+
+                    <div class="flex items-center gap-1.5 text-xs lg:text-sm shrink-0">
+                        <span id="tutorFeedbackText" class="text-emerald-300 font-bold whitespace-nowrap leading-none">自由彈奏</span>
+                        <span id="songProgressBadge" class="font-mono-tech bg-slate-800 border border-slate-600 px-1.5 py-0.5 rounded text-slate-100 whitespace-nowrap leading-none">
+                            自由
+                        </span>
+                    </div>
+                </div>
+
+                <div class="sheet-scroll-box relative bg-slate-950/90 border border-slate-700 rounded-lg p-0.5 overflow-hidden">
+                    <div class="absolute top-0 left-0 h-0.5 bg-slate-800 w-full">
+                        <div id="songProgressBar" class="h-full bg-gradient-to-r from-amber-400 to-emerald-400 transition-all duration-200" style="width: 0%;"></div>
+                    </div>
+
+                    <div id="sheetNotesTrack" class="flex items-center gap-1 overflow-x-auto no-scrollbar py-0.5 px-0.5 scroll-smooth">
+                    </div>
+                </div>
+            </div>
+
+            <!-- 第二層（下方）：選擇曲風音色（鋼琴 / 電鋼琴 / 管風琴 / 8-Bit）與頻譜歌詞 -->
+            <div class="control-panel-grid grid grid-cols-1 lg:grid-cols-12 gap-1.5 p-1.5 sm:px-3 sm:py-1.5 border-b border-slate-700/90 bg-slate-800/80 shrink-0">
+
+                <div class="lg:col-span-5 flex flex-col justify-center bg-slate-900/90 p-1 rounded-lg border border-slate-700">
+                    <div class="grid grid-cols-4 lg:grid-cols-2 gap-1.5" id="presetButtons">
+                        <button data-preset="grand" class="preset-btn btn-glow-active compact-btn rounded-lg font-bold transition-all flex items-center justify-center gap-1">
+                            🎹 鋼琴
+                        </button>
+                        <button data-preset="epiano" class="preset-btn btn-preset-idle compact-btn rounded-lg font-bold transition-all flex items-center justify-center gap-1">
+                            ✨ 電鋼琴
+                        </button>
+                        <button data-preset="organ" class="preset-btn btn-preset-idle compact-btn rounded-lg font-bold transition-all flex items-center justify-center gap-1">
+                            ⛪ 管風琴
+                        </button>
+                        <button data-preset="retro8bit" class="preset-btn btn-preset-idle compact-btn rounded-lg font-bold transition-all flex items-center justify-center gap-1">
+                            👾 8-Bit
+                        </button>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7 relative rounded-lg overflow-hidden bg-[#04070d] border border-slate-600 shadow-inner min-h-[44px] sm:min-h-[60px] flex flex-col justify-between">
+                    <canvas id="visualizerCanvas" class="absolute inset-0 w-full h-full block"></canvas>
+
+                    <div class="relative z-10 flex items-center justify-between px-2 pt-0.5 pointer-events-none">
+                        <span id="activeNotesDisplay" class="text-[11px] lg:text-xs font-mono-tech font-bold text-emerald-400 leading-none">待機中</span>
+                    </div>
+
+                    <div id="ktvLyrics" class="relative z-10 flex-1 flex items-center justify-center overflow-x-auto no-scrollbar px-2 pb-0.5 min-h-[24px]">
+                        <div id="ktvLine" class="flex items-center justify-center gap-0.5 whitespace-nowrap"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="felt-strip w-full"></div>
+
+            <div class="keys-section flex flex-1 w-full items-stretch bg-[#070a10]">
+                <div class="hidden md:block w-3 wood-trim border-r border-black/80 shrink-0"></div>
+
+                <div class="flex-1 w-full flex flex-col">
+                    <div id="pianoWrapper" class="piano-bed w-full select-none">
+                        <div id="pianoKeysContainer" class="relative w-full h-full flex">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hidden md:block w-3 wood-trim border-l border-black/80 shrink-0"></div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="w-full mt-1 px-2 text-xs text-slate-300 shrink-0">
+        ⌨️ 電腦鍵盤：低音 <code class="text-sky-300">Z X C V B N M</code>（黑鍵 <code class="text-sky-300">5 6 7 8 9</code>）、中音 <code class="text-sky-300">A S D F G H J</code>（黑鍵 <code class="text-sky-300">W E T Y U</code>）、高音 <code class="text-sky-300">K L ; ' Enter 1 2</code>（黑鍵 <code class="text-sky-300">O P ] Backspace 2</code>）
+    </footer>
+
+    <script>
+        document.addEventListener('gesturestart', function (e) { e.preventDefault(); });
+        document.addEventListener('gesturechange', function (e) { e.preventDefault(); });
+        document.addEventListener('gestureend', function (e) { e.preventDefault(); });
+
+        let lastTouchEnd = 0;
+        document.addEventListener('touchend', function (e) {
+            const now = Date.now();
+            if (now - lastTouchEnd <= 300 && e.cancelable) {
+                e.preventDefault();
+            }
+            lastTouchEnd = now;
+        }, { passive: false });
+
+        if (window.CanvasRenderingContext2D && !CanvasRenderingContext2D.prototype.roundRect) {
+            CanvasRenderingContext2D.prototype.roundRect = function(x, y, w, h, radii) {
+                if (typeof radii === 'number') radii = [radii, radii, radii, radii];
+                if (!Array.isArray(radii) || radii.length !== 4) radii = [0, 0, 0, 0];
+                const [tl, tr, br, bl] = radii;
+                this.moveTo(x + tl, y);
+                this.lineTo(x + w - tr, y);
+                this.arcTo(x + w, y, x + w, y + tr, tr);
+                this.lineTo(x + w, y + h - br);
+                this.arcTo(x + w, y + h, x + w - br, y + h, br);
+                this.lineTo(x + bl, y + h);
+                this.arcTo(x, y + h, x, y + h - bl, bl);
+                this.lineTo(x, y + tl);
+                this.arcTo(x, y, x + tl, y, tl);
+                this.closePath();
+            };
+        }
+
+        function formatSolfegeHtml(s, sizeClass = 'text-xs sm:text-sm lg:text-lg font-mono-tech font-black') {
+            if (!s) return '';
+            let clean = String(s).trim();
+            let topDot = '';
+            let bottomDot = '';
+            if (clean.endsWith('..')) {
+                topDot = '•';
+                clean = clean.slice(0, -2);
+            } else if (clean.endsWith('.')) {
+                topDot = '•';
+                clean = clean.slice(0, -1);
+            }
+            if (clean.startsWith('.')) {
+                bottomDot = '•';
+                clean = clean.slice(1);
+            }
+            const topHtml = topDot ? `<span>${topDot}</span>` : `<span class="opacity-0">•</span>`;
+            const bottomHtml = bottomDot ? `<span>${bottomDot}</span>` : `<span class="opacity-0">•</span>`;
+            return `<span class="solfege-wrap ${sizeClass}"><span class="solfege-dot-top">${topHtml}</span><span class="solfege-num">${clean}</span><span class="solfege-dot-bottom">${bottomHtml}</span></span>`;
+        }
+
+        const SONG_LIBRARY = [
+            {
+                id: 'free-play',
+                title: '🎹 自由彈奏（自己彈）',
+                isFreePlay: true,
+                tempo: 110,
+                notes: []
+            },
+            {
+                id: 'fur-elise',
+                title: '給愛麗絲',
+                tempo: 66,
+                notes: [
+                    { n: 'E5',  s: '3•',  d: 0.5 }, { n: 'D#5', s: '#2•', d: 0.5 },
+                    { n: 'E5',  s: '3•',  d: 0.5 }, { n: 'D#5', s: '#2•', d: 0.5 },
+                    { n: 'E5',  s: '3•',  d: 0.5 }, { n: 'B4',  s: '7',   d: 0.5 },
+                    { n: 'D5',  s: '2•',  d: 0.5 }, { n: 'C5',  s: '1•',  d: 0.5 },
+                    { n: 'A4',  s: '6',   d: 1.5 },
+                    { n: 'C4',  s: '.1',  d: 0.5 }, { n: 'E4',  s: '.3',  d: 0.5 },
+                    { n: 'A4',  s: '6',   d: 0.5 }, { n: 'B4',  s: '7',   d: 1.5 },
+                    { n: 'E4',  s: '.3',  d: 0.5 }, { n: 'G#4', s: '.#5', d: 0.5 },
+                    { n: 'B4',  s: '7',   d: 0.5 }, { n: 'C5',  s: '1•',  d: 1.5 },
+                    { n: 'E4',  s: '.3',  d: 0.5 }, { n: 'E5',  s: '3•',  d: 0.5 },
+                    { n: 'D#5', s: '#2•', d: 0.5 }, { n: 'E5',  s: '3•',  d: 0.5 },
+                    { n: 'D#5', s: '#2•', d: 0.5 }, { n: 'E5',  s: '3•',  d: 0.5 },
+                    { n: 'B4',  s: '7',   d: 0.5 }, { n: 'D5',  s: '2•',  d: 0.5 },
+                    { n: 'C5',  s: '1•',  d: 0.5 }, { n: 'A4',  s: '6',   d: 1.5 },
+                    { n: 'C4',  s: '.1',  d: 0.5 }, { n: 'E4',  s: '.3',  d: 0.5 },
+                    { n: 'A4',  s: '6',   d: 0.5 }, { n: 'B4',  s: '7',   d: 1.5 },
+                    { n: 'E4',  s: '.3',  d: 0.5 }, { n: 'C5',  s: '1•',  d: 0.5 },
+                    { n: 'B4',  s: '7',   d: 0.5 }, { n: 'A4',  s: '6',   d: 2.0 }
+                ]
+            },
+            {
+                id: 'twinkle-star',
+                title: '小星星',
+                tempo: 100,
+                notes: [
+                    { n: 'C4', s: '1', d: 1 }, { n: 'C4', s: '1', d: 1 },
+                    { n: 'G4', s: '5', d: 1 }, { n: 'G4', s: '5', d: 1 },
+                    { n: 'A4', s: '6', d: 1 }, { n: 'A4', s: '6', d: 1 },
+                    { n: 'G4', s: '5', d: 2 },
+                    { n: 'F4', s: '4', d: 1 }, { n: 'F4', s: '4', d: 1 },
+                    { n: 'E4', s: '3', d: 1 }, { n: 'E4', s: '3', d: 1 },
+                    { n: 'D4', s: '2', d: 1 }, { n: 'D4', s: '2', d: 1 },
+                    { n: 'C4', s: '1', d: 2 },
+                    { n: 'G4', s: '5', d: 1 }, { n: 'G4', s: '5', d: 1 },
+                    { n: 'F4', s: '4', d: 1 }, { n: 'F4', s: '4', d: 1 },
+                    { n: 'E4', s: '3', d: 1 }, { n: 'E4', s: '3', d: 1 },
+                    { n: 'D4', s: '2', d: 2 },
+                    { n: 'G4', s: '5', d: 1 }, { n: 'G4', s: '5', d: 1 },
+                    { n: 'F4', s: '4', d: 1 }, { n: 'F4', s: '4', d: 1 },
+                    { n: 'E4', s: '3', d: 1 }, { n: 'E4', s: '3', d: 1 },
+                    { n: 'D4', s: '2', d: 2 },
+                    { n: 'C4', s: '1', d: 1 }, { n: 'C4', s: '1', d: 1 },
+                    { n: 'G4', s: '5', d: 1 }, { n: 'G4', s: '5', d: 1 },
+                    { n: 'A4', s: '6', d: 1 }, { n: 'A4', s: '6', d: 1 },
+                    { n: 'G4', s: '5', d: 2 },
+                    { n: 'F4', s: '4', d: 1 }, { n: 'F4', s: '4', d: 1 },
+                    { n: 'E4', s: '3', d: 1 }, { n: 'E4', s: '3', d: 1 },
+                    { n: 'D4', s: '2', d: 1 }, { n: 'D4', s: '2', d: 1 },
+                    { n: 'C4', s: '1', d: 2 }
+                ]
+            },
+            {
+                id: 'little-happiness',
+                title: '小幸運',
+                tempo: 79,
+                phrases: [
+                    '我聽見雨滴落在青青草地',
+                    '我聽見遠方下課鐘聲響起',
+                    '可是我沒有聽見你的聲音',
+                    '認真 呼喚我姓名',
+                    '愛上你的時候還不懂感情',
+                    '離別了才覺得刻骨 銘心',
+                    '為什麼沒有發現遇見了你',
+                    '是生命最好的事情',
+                    '也許當時忙著微笑和哭泣',
+                    '忙著追逐天空中的流星',
+                    '人理所當然的忘記',
+                    '是誰風裏雨裏一直默默守護在原地',
+                    '原來你是我最想留住的幸運',
+                    '原來我們和愛情曾經靠得那麼近',
+                    '那為我對抗世界的決定',
+                    '那陪我淋的雨',
+                    '一幕幕都是你 一塵不染的真心',
+                    '與你相遇 好幸運',
+                    '可我已失去為你淚流滿面的權利',
+                    '但願在我看不到的天際',
+                    '你張開了雙翼',
+                    '遇見你的註定',
+                    '她會有多幸運'
+                ],
+                notes: [
+                    { n: 'E4', s: '3',  d: 0.5, l: '我' }, { n: 'E4', s: '3',  d: 0.5, l: '聽' },
+                    { n: 'G4', s: '5',  d: 0.5, l: '見' }, { n: 'G4', s: '5',  d: 0.5, l: '雨' },
+                    { n: 'C5', s: '1•', d: 0.5, l: '滴' }, { n: 'C5', s: '1•', d: 0.5, l: '落' },
+                    { n: 'B4', s: '7',  d: 0.5, l: '在' }, { n: 'B4', s: '7',  d: 0.5, l: '青' },
+                    { n: 'A4', s: '6',  d: 0.5, l: '青' }, { n: 'E4', s: '3',  d: 0.5, l: '草' },
+                    { n: 'A4', s: '6',  d: 1.5, l: '地' },
+
+                    { n: 'A4', s: '6',  d: 0.5, l: '我' }, { n: 'A4', s: '6',  d: 0.5, l: '聽' },
+                    { n: 'B4', s: '7',  d: 0.5, l: '見' }, { n: 'B4', s: '7',  d: 0.5, l: '遠' },
+                    { n: 'E5', s: '3•', d: 0.5, l: '方' }, { n: 'E5', s: '3•', d: 0.5, l: '下' },
+                    { n: 'B4', s: '7',  d: 0.5, l: '課' }, { n: 'B4', s: '7',  d: 0.5, l: '鐘' },
+                    { n: 'G4', s: '5',  d: 0.5, l: '聲' }, { n: 'E4', s: '3',  d: 0.5, l: '響' },
+                    { n: 'G4', s: '5',  d: 1.5, l: '起' },
+
+                    { n: 'E4', s: '3',  d: 0.5, l: '可' }, { n: 'E4', s: '3',  d: 0.5, l: '是' },
+                    { n: 'G4', s: '5',  d: 0.5, l: '我' }, { n: 'G4', s: '5',  d: 0.5, l: '沒' },
+                    { n: 'C5', s: '1•', d: 0.5, l: '有' }, { n: 'C5', s: '1•', d: 0.5, l: '聽' },
+                    { n: 'B4', s: '7',  d: 0.5, l: '見' }, { n: 'B4', s: '7',  d: 0.5, l: '你' },
+                    { n: 'A4', s: '6',  d: 0.5, l: '的' }, { n: 'E4', s: '3',  d: 0.5, l: '聲' },
+                    { n: 'A4', s: '6',  d: 1.5, l: '音' },
+
+                    { n: 'A4', s: '6',  d: 0.5, l: '認' }, { n: 'B4', s: '7',  d: 0.5, l: '真' },
+                    { n: 'A4', s: '6',  d: 0.5, l: '呼' }, { n: 'B4', s: '7',  d: 0.5, l: '喚' },
+                    { n: 'E5', s: '3•', d: 0.5, l: '我' }, { n: 'D5', s: '2•', d: 0.5, l: '姓' },
+                    { n: 'C5', s: '1•', d: 1.5, l: '名' },
+
+                    { n: 'E4', s: '3',  d: 0.5, l: '愛' }, { n: 'E4', s: '3',  d: 0.5, l: '上' },
+                    { n: 'G4', s: '5',  d: 0.5, l: '你' }, { n: 'G4', s: '5',  d: 0.5, l: '的' },
+                    { n: 'C5', s: '1•', d: 0.5, l: '時' }, { n: 'C5', s: '1•', d: 0.5, l: '候' },
+                    { n: 'B4', s: '7',  d: 0.5, l: '還' }, { n: 'B4', s: '7',  d: 0.5, l: '不' },
+                    { n: 'A4', s: '6',  d: 0.5, l: '懂' }, { n: 'E4', s: '3',  d: 0.5, l: '感' },
+                    { n: 'A4', s: '6',  d: 1.5, l: '情' },
+
+                    { n: 'A4', s: '6',  d: 0.5, l: '離' }, { n: 'A4', s: '6',  d: 0.5, l: '別' },
+                    { n: 'B4', s: '7',  d: 0.5, l: '了' }, { n: 'B4', s: '7',  d: 0.5, l: '才' },
+                    { n: 'E5', s: '3•', d: 0.5, l: '覺' }, { n: 'E5', s: '3•', d: 0.5, l: '得' },
+                    { n: 'B4', s: '7',  d: 0.5, l: '刻' }, { n: 'B4', s: '7',  d: 0.5, l: '骨' },
+                    { n: 'G4', s: '5',  d: 0.5, l: '銘' }, { n: 'E4', s: '3',  d: 0.5, l: '心' },
+                    { n: 'G4', s: '5',  d: 1.5, l: '—' },
+
+                    { n: 'E4', s: '3',  d: 0.5, l: '為' }, { n: 'E4', s: '3',  d: 0.5, l: '什' },
+                    { n: 'G4', s: '5',  d: 0.5, l: '麼' }, { n: 'G4', s: '5',  d: 0.5, l: '沒' },
+                    { n: 'C5', s: '1•', d: 0.5, l: '有' }, { n: 'C5', s: '1•', d: 0.5, l: '發' },
+                    { n: 'B4', s: '7',  d: 0.5, l: '現' }, { n: 'B4', s: '7',  d: 0.5, l: '遇' },
+                    { n: 'C5', s: '1•', d: 0.5, l: '見' }, { n: 'E4', s: '3',  d: 0.5, l: '了' },
+                    { n: 'A4', s: '6',  d: 1.5, l: '你' },
+
+                    { n: 'A4', s: '6',  d: 0.5, l: '是' }, { n: 'C5', s: '1•', d: 0.5, l: '生' },
+                    { n: 'B4', s: '7',  d: 0.5, l: '命' }, { n: 'A4', s: '6',  d: 0.5, l: '最' },
+                    { n: 'B4', s: '7',  d: 0.5, l: '好' }, { n: 'E5', s: '3•', d: 0.5, l: '的' },
+                    { n: 'D5', s: '2•', d: 0.5, l: '事' }, { n: 'C5', s: '1•', d: 1.5, l: '情' },
+
+                    { n: 'E5', s: '3•', d: 0.5, l: '也' }, { n: 'D5', s: '2•', d: 0.5, l: '許' },
+                    { n: 'C5', s: '1•', d: 0.5, l: '當' }, { n: 'B4', s: '7',  d: 0.5, l: '時' },
+                    { n: 'A4', s: '6',  d: 0.5, l: '忙' }, { n: 'A4', s: '6',  d: 0.5, l: '著' },
+                    { n: 'A4', s: '6',  d: 0.5, l: '微' }, { n: 'A4', s: '6',  d: 0.5, l: '笑' },
+                    { n: 'A4', s: '6',  d: 0.5, l: '和' }, { n: 'E5', s: '3•', d: 0.5, l: '哭' },
+                    { n: 'D5', s: '2•', d: 1.5, l: '泣' },
+
+                    { n: 'D5', s: '2•', d: 0.5, l: '忙' }, { n: 'C5', s: '1•', d: 0.5, l: '著' },
+                    { n: 'B4', s: '7',  d: 0.5, l: '追' }, { n: 'A4', s: '6',  d: 0.5, l: '逐' },
+                    { n: 'G4', s: '5',  d: 0.5, l: '天' }, { n: 'G4', s: '5',  d: 0.5, l: '空' },
+                    { n: 'G4', s: '5',  d: 0.5, l: '中' }, { n: 'E4', s: '3',  d: 0.5, l: '的' },
+                    { n: 'G4', s: '5',  d: 0.5, l: '流' }, { n: 'D5', s: '2•', d: 0.5, l: '星' },
+                    { n: 'C5', s: '1•', d: 1.5, l: '—' },
+
+                    { n: 'C5', s: '1•', d: 0.5, l: '人' }, { n: 'C5', s: '1•', d: 0.5, l: '理' },
+                    { n: 'G4', s: '5',  d: 0.5, l: '所' }, { n: 'G4', s: '5',  d: 0.5, l: '當' },
+                    { n: 'C4', s: '1',  d: 0.5, l: '然' }, { n: 'E4', s: '3',  d: 0.5, l: '的' },
+                    { n: 'D4', s: '2',  d: 0.5, l: '忘' }, { n: 'A4', s: '6',  d: 1.5, l: '記' },
+
+                    { n: 'A4', s: '6',  d: 0.5, l: '是' }, { n: 'A4', s: '6',  d: 0.5, l: '誰' },
+                    { n: 'A4', s: '6',  d: 0.5, l: '風' }, { n: 'A4', s: '6',  d: 0.5, l: '裏' },
+                    { n: 'C5', s: '1•', d: 0.5, l: '雨' }, { n: 'A4', s: '6',  d: 0.5, l: '裏' },
+                    { n: 'C5', s: '1•', d: 0.5, l: '一' }, { n: 'A4', s: '6',  d: 0.5, l: '直' },
+                    { n: 'C5', s: '1•', d: 0.5, l: '默' }, { n: 'C5', s: '1•', d: 0.5, l: '默' },
+                    { n: 'C5', s: '1•', d: 0.5, l: '守' }, { n: 'C5', s: '1•', d: 0.5, l: '護' },
+                    { n: 'E5', s: '3•', d: 0.5, l: '在' }, { n: 'C5', s: '1•', d: 0.5, l: '原' },
+                    { n: 'D5', s: '2•', d: 0.5, l: '地' }, { n: 'D5', s: '2•', d: 1.5, l: '—' },
+
+                    { n: 'G4', s: '5',  d: 0.5, l: '原' }, { n: 'E5', s: '3•', d: 0.5, l: '來' },
+                    { n: 'D5', s: '2•', d: 0.5, l: '你' }, { n: 'C5', s: '1•', d: 0.5, l: '是' },
+                    { n: 'D5', s: '2•', d: 0.5, l: '我' }, { n: 'E5', s: '3•', d: 0.5, l: '最' },
+                    { n: 'G4', s: '5',  d: 0.5, l: '想' }, { n: 'D5', s: '2•', d: 0.5, l: '留' },
+                    { n: 'E5', s: '3•', d: 0.5, l: '住' }, { n: 'G4', s: '5',  d: 0.5, l: '的' },
+                    { n: 'D5', s: '2•', d: 0.5, l: '幸' }, { n: 'E5', s: '3•', d: 1.5, l: '運' },
+
+                    { n: 'D5', s: '2•', d: 0.5, l: '原' }, { n: 'D5', s: '2•', d: 0.5, l: '來' },
+                    { n: 'E5', s: '3•', d: 0.5, l: '我' }, { n: 'F5', s: '4•', d: 0.5, l: '們' },
+                    { n: 'E5', s: '3•', d: 0.5, l: '和' }, { n: 'D5', s: '2•', d: 0.5, l: '愛' },
+                    { n: 'B4', s: '7',  d: 0.5, l: '情' }, { n: 'C5', s: '1•', d: 0.5, l: '曾' },
+                    { n: 'E5', s: '3•', d: 0.5, l: '經' }, { n: 'A4', s: '6',  d: 0.5, l: '靠' },
+                    { n: 'C5', s: '1•', d: 0.5, l: '得' }, { n: 'E5', s: '3•', d: 0.5, l: '那' },
+                    { n: 'A4', s: '6',  d: 0.5, l: '麼' }, { n: 'B4', s: '7',  d: 1.5, l: '近' },
+
+                    { n: 'B4', s: '7',  d: 0.5, l: '那' }, { n: 'B4', s: '7',  d: 0.5, l: '為' },
+                    { n: 'E5', s: '3•', d: 0.5, l: '我' }, { n: 'G5', s: '5•', d: 0.5, l: '對' },
+                    { n: 'E5', s: '3•', d: 0.5, l: '抗' }, { n: 'C5', s: '1•', d: 0.5, l: '世' },
+                    { n: 'B4', s: '7',  d: 0.5, l: '界' }, { n: 'A4', s: '6',  d: 0.5, l: '的' },
+                    { n: 'F5', s: '4•', d: 0.5, l: '決' }, { n: 'F5', s: '4•', d: 1.5, l: '定' },
+
+                    { n: 'G5', s: '5•', d: 0.5, l: '那' }, { n: 'F5', s: '4•', d: 0.5, l: '陪' },
+                    { n: 'E5', s: '3•', d: 0.5, l: '我' }, { n: 'G4', s: '5',  d: 0.5, l: '淋' },
+                    { n: 'E5', s: '3•', d: 0.5, l: '的' }, { n: 'E5', s: '3•', d: 1.5, l: '雨' },
+
+                    { n: 'F5', s: '4•', d: 0.5, l: '一' }, { n: 'E5', s: '3•', d: 0.5, l: '幕' },
+                    { n: 'C5', s: '1•', d: 0.5, l: '幕' }, { n: 'F4', s: '4',  d: 0.5, l: '都' },
+                    { n: 'D5', s: '2•', d: 0.5, l: '是' }, { n: 'D5', s: '2•', d: 0.5, l: '你' },
+                    { n: 'D5', s: '2•', d: 0.5, l: '一' }, { n: 'C5', s: '1•', d: 0.5, l: '塵' },
+                    { n: 'E5', s: '3•', d: 0.5, l: '不' }, { n: 'D5', s: '2•', d: 0.5, l: '染' },
+                    { n: 'C5', s: '1•', d: 0.5, l: '的' }, { n: 'E5', s: '3•', d: 0.5, l: '真' },
+                    { n: 'D5', s: '2•', d: 0.5, l: '心' }, { n: 'C5', s: '1•', d: 0.5, l: '—' },
+                    { n: 'C5', s: '1•', d: 1.5, l: '—' },
+
+                    { n: 'E5', s: '3•', d: 0.5, l: '與' }, { n: 'G4', s: '5',  d: 0.5, l: '你' },
+                    { n: 'D5', s: '2•', d: 0.5, l: '相' }, { n: 'E5', s: '3•', d: 0.5, l: '遇' },
+                    { n: 'G4', s: '5',  d: 0.5, l: '好' }, { n: 'D5', s: '2•', d: 0.5, l: '幸' },
+                    { n: 'E5', s: '3•', d: 1.5, l: '運' },
+
+                    { n: 'D5', s: '2•', d: 0.5, l: '可' }, { n: 'D5', s: '2•', d: 0.5, l: '我' },
+                    { n: 'E5', s: '3•', d: 0.5, l: '已' }, { n: 'F5', s: '4•', d: 0.5, l: '失' },
+                    { n: 'G5', s: '5•', d: 0.5, l: '去' }, { n: 'D5', s: '2•', d: 0.5, l: '為' },
+                    { n: 'C5', s: '1•', d: 0.5, l: '你' }, { n: 'C5', s: '1•', d: 0.5, l: '淚' },
+                    { n: 'E4', s: '3',  d: 0.5, l: '流' }, { n: 'A4', s: '6',  d: 0.5, l: '滿' },
+                    { n: 'C5', s: '1•', d: 0.5, l: '面' }, { n: 'E4', s: '3',  d: 0.5, l: '的' },
+                    { n: 'A4', s: '6',  d: 0.5, l: '權' }, { n: 'B4', s: '7',  d: 1.5, l: '利' },
+
+                    { n: 'B4', s: '7',  d: 0.5, l: '但' }, { n: 'B4', s: '7',  d: 0.5, l: '願' },
+                    { n: 'E5', s: '3•', d: 0.5, l: '在' }, { n: 'G5', s: '5•', d: 0.5, l: '我' },
+                    { n: 'E5', s: '3•', d: 0.5, l: '看' }, { n: 'C5', s: '1•', d: 0.5, l: '不' },
+                    { n: 'B4', s: '7',  d: 0.5, l: '到' }, { n: 'A4', s: '6',  d: 0.5, l: '的' },
+                    { n: 'F5', s: '4•', d: 0.5, l: '天' }, { n: 'F5', s: '4•', d: 1.5, l: '際' },
+
+                    { n: 'G5', s: '5•', d: 0.5, l: '你' }, { n: 'F5', s: '4•', d: 0.5, l: '張' },
+                    { n: 'E5', s: '3•', d: 0.5, l: '開' }, { n: 'G4', s: '5',  d: 0.5, l: '了' },
+                    { n: 'E5', s: '3•', d: 0.5, l: '雙' }, { n: 'E5', s: '3•', d: 1.5, l: '翼' },
+
+                    { n: 'F5', s: '4•', d: 0.5, l: '遇' }, { n: 'E5', s: '3•', d: 0.5, l: '見' },
+                    { n: 'C5', s: '1•', d: 0.5, l: '你' }, { n: 'F4', s: '4',  d: 0.5, l: '的' },
+                    { n: 'D5', s: '2•', d: 0.5, l: '註' }, { n: 'D5', s: '2•', d: 1.5, l: '定' },
+
+                    { n: 'E5', s: '3•', d: 0.5, l: '她' }, { n: 'C5', s: '1•', d: 0.5, l: '會' },
+                    { n: 'C5', s: '1•', d: 0.5, l: '有' }, { n: 'E5', s: '3•', d: 0.5, l: '多' },
+                    { n: 'D5', s: '2•', d: 0.5, l: '幸' }, { n: 'C5', s: '1•', d: 0.5, l: '運' },
+                    { n: 'C5', s: '1•', d: 1.5, l: '—' }
+                ]
+            }
+            ,{
+                id: 'jingle-bells',
+                title: '🎄 聖誕歌（鈴兒響叮噹）',
+                tempo: 112,
+                phrases: ['叮叮噹叮叮噹鈴聲多響亮你看他不避風霜面容多麼慈祥','叮叮噹叮叮噹鈴聲多響亮他給我們帶來幸福大家喜洋洋'],
+                notes: [
+                    { n: 'E4', s: '3', d: 1, l: '叮' }, { n: 'E4', s: '3', d: 1, l: '叮' }, { n: 'E4', s: '3', d: 2, l: '噹' }, { n: 'E4', s: '3', d: 1, l: '叮' },
+                    { n: 'E4', s: '3', d: 1, l: '叮' }, { n: 'E4', s: '3', d: 2, l: '噹' }, { n: 'E4', s: '3', d: 1, l: '鈴' }, { n: 'G4', s: '5', d: 1, l: '聲' },
+                    { n: 'C4', s: '1', d: 1, l: '多' }, { n: 'D4', s: '2', d: 1, l: '響' }, { n: 'E4', s: '3', d: 3, l: '亮' }, { n: 'F4', s: '4', d: 1, l: '你' },
+                    { n: 'F4', s: '4', d: 1, l: '看' }, { n: 'F4', s: '4', d: 1, l: '他' }, { n: 'F4', s: '4', d: 1, l: '不' }, { n: 'E4', s: '3', d: 1, l: '避' },
+                    { n: 'E4', s: '3', d: 1, l: '風' }, { n: 'E4', s: '3', d: 2, l: '霜' }, { n: 'E4', s: '3', d: 1, l: '面' }, { n: 'D4', s: '2', d: 1, l: '容' },
+                    { n: 'D4', s: '2', d: 1, l: '多' }, { n: 'E4', s: '3', d: 1, l: '麼' }, { n: 'D4', s: '2', d: 1, l: '慈' }, { n: 'G4', s: '5', d: 3, l: '祥' },
+                    { n: 'E4', s: '3', d: 1, l: '叮' }, { n: 'E4', s: '3', d: 1, l: '叮' }, { n: 'E4', s: '3', d: 2, l: '噹' }, { n: 'E4', s: '3', d: 1, l: '叮' },
+                    { n: 'E4', s: '3', d: 1, l: '叮' }, { n: 'E4', s: '3', d: 2, l: '噹' }, { n: 'E4', s: '3', d: 1, l: '鈴' }, { n: 'G4', s: '5', d: 1, l: '聲' },
+                    { n: 'C4', s: '1', d: 1, l: '多' }, { n: 'D4', s: '2', d: 1, l: '響' }, { n: 'E4', s: '3', d: 3, l: '亮' }, { n: 'F4', s: '4', d: 1, l: '他' },
+                    { n: 'F4', s: '4', d: 1, l: '給' }, { n: 'F4', s: '4', d: 1, l: '我' }, { n: 'F4', s: '4', d: 1, l: '們' }, { n: 'E4', s: '3', d: 1, l: '帶' },
+                    { n: 'E4', s: '3', d: 1, l: '來' }, { n: 'E4', s: '3', d: 1, l: '幸' }, { n: 'E4', s: '3', d: 2, l: '福' }, { n: 'G4', s: '5', d: 1, l: '大' },
+                    { n: 'G4', s: '5', d: 1, l: '家' }, { n: 'F4', s: '4', d: 1, l: '喜' }, { n: 'D4', s: '2', d: 1, l: '洋' }, { n: 'C4', s: '1', d: 4, l: '洋' }
+                ]
+            }
+
+        ];
+
+        function isFreePlaySong(song) {
+            return Boolean(song && (song.isFreePlay || !Array.isArray(song.notes) || song.notes.length === 0));
+        }
+
+        function buildSemanticPhrases(song) {
+            if (!song || isFreePlaySong(song)) return [];
+            const noteCharEntries = [];
+            song.notes.forEach((item, idx) => {
+                if (item.l && item.l !== '—') {
+                    noteCharEntries.push({ index: idx, char: item.l });
+                }
+            });
+            if (noteCharEntries.length === 0) return [];
+            if (!Array.isArray(song.phrases) || song.phrases.length === 0) return [noteCharEntries];
+
+            const result = [];
+            let cursor = 0;
+            song.phrases.forEach(phraseStr => {
+                const charsOnly = [...phraseStr].filter(ch => ch !== ' ');
+                if (charsOnly.length === 0) return;
+                const segment = [];
+                for (let i = 0; i < charsOnly.length && cursor < noteCharEntries.length; i++) {
+                    segment.push({ index: noteCharEntries[cursor].index, char: charsOnly[i] });
+                    cursor++;
+                }
+                if (segment.length > 0) result.push(segment);
+            });
+            if (cursor < noteCharEntries.length) {
+                const rest = noteCharEntries.slice(cursor);
+                if (result.length > 0) result[result.length - 1] = result[result.length - 1].concat(rest);
+                else result.push(rest);
+            }
+            return result;
+        }
+
+        const KEY_DEFINITIONS = [
+            { note: 'C',  octave: 3, midi: 48, type: 'white', solfege: '.1',  keyCode: 'KeyZ' },
+            { note: 'C#', octave: 3, midi: 49, type: 'black', solfege: '.#1', keyCode: 'Digit5' },
+            { note: 'D',  octave: 3, midi: 50, type: 'white', solfege: '.2',  keyCode: 'KeyX' },
+            { note: 'D#', octave: 3, midi: 51, type: 'black', solfege: '.#2', keyCode: 'Digit6' },
+            { note: 'E',  octave: 3, midi: 52, type: 'white', solfege: '.3',  keyCode: 'KeyC' },
+            { note: 'F',  octave: 3, midi: 53, type: 'white', solfege: '.4',  keyCode: 'KeyV' },
+            { note: 'F#', octave: 3, midi: 54, type: 'black', solfege: '.#4', keyCode: 'Digit7' },
+            { note: 'G',  octave: 3, midi: 55, type: 'white', solfege: '.5',  keyCode: 'KeyB' },
+            { note: 'G#', octave: 3, midi: 56, type: 'black', solfege: '.#5', keyCode: 'Digit8' },
+            { note: 'A',  octave: 3, midi: 57, type: 'white', solfege: '.6',  keyCode: 'KeyN' },
+            { note: 'A#', octave: 3, midi: 58, type: 'black', solfege: '.#6', keyCode: 'Digit9' },
+            { note: 'B',  octave: 3, midi: 59, type: 'white', solfege: '.7',  keyCode: 'KeyM' },
+
+            { note: 'C',  octave: 4, midi: 60, type: 'white', solfege: '1',   keyCode: 'KeyA' },
+            { note: 'C#', octave: 4, midi: 61, type: 'black', solfege: '#1',  keyCode: 'KeyW' },
+            { note: 'D',  octave: 4, midi: 62, type: 'white', solfege: '2',   keyCode: 'KeyS' },
+            { note: 'D#', octave: 4, midi: 63, type: 'black', solfege: '#2',  keyCode: 'KeyE' },
+            { note: 'E',  octave: 4, midi: 64, type: 'white', solfege: '3',   keyCode: 'KeyD' },
+            { note: 'F',  octave: 4, midi: 65, type: 'white', solfege: '4',   keyCode: 'KeyF' },
+            { note: 'F#', octave: 4, midi: 66, type: 'black', solfege: '#4',  keyCode: 'KeyT' },
+            { note: 'G',  octave: 4, midi: 67, type: 'white', solfege: '5',   keyCode: 'KeyG' },
+            { note: 'G#', octave: 4, midi: 68, type: 'black', solfege: '#5',  keyCode: 'KeyY' },
+            { note: 'A',  octave: 4, midi: 69, type: 'white', solfege: '6',   keyCode: 'KeyH' },
+            { note: 'A#', octave: 4, midi: 70, type: 'black', solfege: '#6',  keyCode: 'KeyU' },
+            { note: 'B',  octave: 4, midi: 71, type: 'white', solfege: '7',   keyCode: 'KeyJ' },
+
+            { note: 'C',  octave: 5, midi: 72, type: 'white', solfege: '1•',  keyCode: 'KeyK' },
+            { note: 'C#', octave: 5, midi: 73, type: 'black', solfege: '#1•', keyCode: 'KeyO' },
+            { note: 'D',  octave: 5, midi: 74, type: 'white', solfege: '2•',  keyCode: 'KeyL' },
+            { note: 'D#', octave: 5, midi: 75, type: 'black', solfege: '#2•', keyCode: 'KeyP' },
+            { note: 'E',  octave: 5, midi: 76, type: 'white', solfege: '3•',  keyCode: 'Semicolon' },
+            { note: 'F',  octave: 5, midi: 77, type: 'white', solfege: '4•',  keyCode: 'Quote' },
+            { note: 'F#', octave: 5, midi: 78, type: 'black', solfege: '#4•', keyCode: 'BracketRight' },
+            { note: 'G',  octave: 5, midi: 79, type: 'white', solfege: '5•',  keyCode: 'Enter' },
+            { note: 'G#', octave: 5, midi: 80, type: 'black', solfege: '#5•', keyCode: 'Backspace' },
+            { note: 'A',  octave: 5, midi: 81, type: 'white', solfege: '6•',  keyCode: 'Digit1' },
+            { note: 'A#', octave: 5, midi: 82, type: 'black', solfege: '#6•', keyCode: 'Digit2' },
+            { note: 'B',  octave: 5, midi: 83, type: 'white', solfege: '7•',  keyCode: 'Digit3' },
+
+            { note: 'C',  octave: 6, midi: 84, type: 'white', solfege: '1••', keyCode: 'Digit4' }
+        ];
+
+        const NOTE_NAME_TO_DEF = new Map();
+        const KEYCODE_TO_MIDI = new Map();
+        KEY_DEFINITIONS.forEach(k => {
+            NOTE_NAME_TO_DEF.set(`${k.note}${k.octave}`, k);
+            KEYCODE_TO_MIDI.set(k.keyCode, k.midi);
+        });
+
+        const TONE_PRESETS = {
+            grand: { attack: 0.012, decay: 0.45, sustain: 0.25, release: 0.65 },
+            epiano: { attack: 0.015, decay: 0.6, sustain: 0.35, release: 0.8 },
+            organ: { attack: 0.04, decay: 0.1, sustain: 0.85, release: 0.25 },
+            retro8bit: { attack: 0.005, decay: 0.2, sustain: 0.5, release: 0.18 }
+        };
+
+        const state = {
+            audioCtx: null, masterGain: null, analyser: null, compressor: null,
+            audioUnlocked: false,
+            currentPreset: 'grand',
+            activeVoices: new Map(),
+            pressedKeyboardCodes: new Set(),
+            activePointers: new Map(),
+            particles: [],
+            tutorEnabled: false, currentSongIndex: 0, currentNoteIndex: 0, isDemoPlaying: false, demoTimers: []
+        };
+
+        const keyElementsMap = new Map();
+
+        function isMidiStillHeld(midi) {
+            for (const info of state.activePointers.values()) {
+                if (info.midi === midi) return true;
+            }
+            for (const code of state.pressedKeyboardCodes) {
+                if (KEYCODE_TO_MIDI.get(code) === midi) return true;
+            }
+            return false;
+        }
+
+        function syncActiveKeys() {
+            keyElementsMap.forEach((el, midi) => {
+                const voices = state.activeVoices.get(midi);
+                if (voices && voices.length > 0) el.classList.add('active');
+                else el.classList.remove('active');
+            });
+            updateActiveNotesDisplay();
+        }
+
+        // 針對 iPhone Safari / Samsung Internet / LINE 內建瀏覽器 / Chrome 的完整音訊解鎖機制
+        function unlockAudioContextForMobile() {
+            try {
+                if (!state.audioCtx) {
+                    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                    if (!AudioContextClass) return;
+                    state.audioCtx = new AudioContextClass();
+
+                    state.compressor = state.audioCtx.createDynamicsCompressor();
+                    state.compressor.threshold.setValueAtTime(-16, state.audioCtx.currentTime);
+                    state.compressor.knee.setValueAtTime(20, state.audioCtx.currentTime);
+                    state.compressor.ratio.setValueAtTime(6, state.audioCtx.currentTime);
+                    state.compressor.attack.setValueAtTime(0.005, state.audioCtx.currentTime);
+                    state.compressor.release.setValueAtTime(0.25, state.audioCtx.currentTime);
+
+                    state.masterGain = state.audioCtx.createGain();
+                    const volEl = document.getElementById('masterVolume');
+                    const volVal = volEl ? parseFloat(volEl.value) : 0.85;
+                    state.masterGain.gain.setValueAtTime(volVal, state.audioCtx.currentTime);
+
+                    state.analyser = state.audioCtx.createAnalyser();
+                    state.analyser.fftSize = 256;
+                    state.analyser.smoothingTimeConstant = 0.82;
+
+                    state.compressor.connect(state.masterGain);
+                    state.masterGain.connect(state.analyser);
+                    state.analyser.connect(state.audioCtx.destination);
+                }
+
+                if (state.audioCtx.state === 'suspended' || state.audioCtx.state === 'interrupted') {
+                    state.audioCtx.resume().catch(() => {});
+                }
+
+                // 播放一段極短的無聲緩衝區，強制解除 iOS / LINE WebView 的 AudioContext 鎖定
+                if (!state.audioUnlocked && state.audioCtx) {
+                    const buffer = state.audioCtx.createBuffer(1, 1, 22050);
+                    const source = state.audioCtx.createBufferSource();
+                    source.buffer = buffer;
+                    source.connect(state.audioCtx.destination);
+                    if (typeof source.start === 'function') {
+                        source.start(0);
+                    } else if (typeof source.noteOn === 'function') {
+                        source.noteOn(0);
+                    }
+                    state.audioUnlocked = true;
+                }
+
+                const badge = document.getElementById('audioStatusBadge');
+                if (badge && state.audioCtx && state.audioCtx.state === 'running') {
+                    badge.className = 'hidden md:inline-flex items-center gap-1.5 text-xs px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-200 border border-emerald-400/50 whitespace-nowrap';
+                    badge.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-400"></span>音效已就緒';
+                }
+            } catch (e) {
+                console.warn('Audio unlock warning:', e);
+            }
+        }
+
+        function initAudioEngine() {
+            unlockAudioContextForMobile();
+        }
+
+        function midiToFreq(midi) { return 440 * Math.pow(2, (midi - 69) / 12); }
+
+        function noteOn(baseMidi, isDemoTrigger = false) {
+            try {
+                initAudioEngine();
+                const ctx = state.audioCtx;
+                if (!ctx) return;
+                if (ctx.state !== 'running') {
+                    ctx.resume().catch(() => {});
+                }
+                const now = ctx.currentTime;
+
+                if (state.activeVoices.has(baseMidi)) {
+                    releaseVoicesForMidi(baseMidi, 0.04);
+                }
+
+                const freq = midiToFreq(baseMidi);
+                const preset = TONE_PRESETS[state.currentPreset];
+                const envGain = ctx.createGain();
+                const filter = ctx.createBiquadFilter();
+                filter.type = 'lowpass';
+                const oscillators = [];
+
+                if (state.currentPreset === 'grand') {
+                    const osc1 = ctx.createOscillator(), osc2 = ctx.createOscillator(), osc3 = ctx.createOscillator(), g2 = ctx.createGain(), g3 = ctx.createGain();
+                    osc1.type = 'triangle'; osc1.frequency.setValueAtTime(freq, now);
+                    osc2.type = 'sine'; osc2.frequency.setValueAtTime(freq * 2, now); g2.gain.setValueAtTime(0.28, now);
+                    osc3.type = 'sine'; osc3.frequency.setValueAtTime(freq * 3, now); g3.gain.setValueAtTime(0.08, now);
+                    filter.frequency.setValueAtTime(Math.min(freq * 7, 9500), now);
+                    filter.frequency.exponentialRampToValueAtTime(Math.max(freq * 1.8, 320), now + 1.4);
+                    osc1.connect(filter); osc2.connect(g2); g2.connect(filter); osc3.connect(g3); g3.connect(filter);
+                    oscillators.push(osc1, osc2, osc3);
+                } else if (state.currentPreset === 'epiano') {
+                    const osc1 = ctx.createOscillator(), osc2 = ctx.createOscillator(), oscBell = ctx.createOscillator(), bellGain = ctx.createGain();
+                    osc1.type = 'sine'; osc1.frequency.setValueAtTime(freq, now);
+                    osc2.type = 'triangle'; osc2.frequency.setValueAtTime(freq, now); osc2.detune.setValueAtTime(6, now);
+                    oscBell.type = 'sine'; oscBell.frequency.setValueAtTime(freq * 4, now);
+                    bellGain.gain.setValueAtTime(0.22, now); bellGain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+                    filter.frequency.setValueAtTime(4200, now);
+                    osc1.connect(filter); osc2.connect(filter); oscBell.connect(bellGain); bellGain.connect(filter);
+                    oscillators.push(osc1, osc2, oscBell);
+                } else if (state.currentPreset === 'organ') {
+                    const ratios = [0.5, 1, 2, 3], volumes = [0.35, 0.5, 0.3, 0.15];
+                    filter.frequency.setValueAtTime(3600, now);
+                    ratios.forEach((ratio, idx) => {
+                        const osc = ctx.createOscillator(), subGain = ctx.createGain();
+                        osc.type = idx % 2 === 0 ? 'sine' : 'triangle';
+                        osc.frequency.setValueAtTime(freq * ratio, now);
+                        subGain.gain.setValueAtTime(volumes[idx], now);
+                        osc.connect(subGain); subGain.connect(filter);
+                        oscillators.push(osc);
+                    });
+                } else if (state.currentPreset === 'retro8bit') {
+                    const osc1 = ctx.createOscillator(), osc2 = ctx.createOscillator(), g2 = ctx.createGain();
+                    osc1.type = 'square'; osc1.frequency.setValueAtTime(freq, now);
+                    osc2.type = 'sawtooth'; osc2.frequency.setValueAtTime(freq * 0.5, now);
+                    g2.gain.setValueAtTime(0.35, now); filter.frequency.setValueAtTime(5500, now);
+                    osc1.connect(filter); osc2.connect(g2); g2.connect(filter);
+                    oscillators.push(osc1, osc2);
+                }
+
+                filter.connect(envGain); envGain.connect(state.compressor);
+                const peakGain = 0.36;
+                envGain.gain.setValueAtTime(0.0001, now);
+                envGain.gain.linearRampToValueAtTime(peakGain, now + preset.attack);
+                envGain.gain.exponentialRampToValueAtTime(Math.max(peakGain * preset.sustain, 0.001), now + preset.attack + preset.decay);
+                oscillators.forEach(osc => osc.start(now));
+
+                if (!state.activeVoices.has(baseMidi)) {
+                    state.activeVoices.set(baseMidi, []);
+                }
+                state.activeVoices.get(baseMidi).push({ oscillators, envGain, actualMidi: baseMidi });
+
+                syncActiveKeys();
+                spawnNoteParticles(baseMidi);
+                const currentSong = SONG_LIBRARY[state.currentSongIndex];
+                if (!isDemoTrigger && !isFreePlaySong(currentSong) && state.tutorEnabled && !state.isDemoPlaying) {
+                    checkTutorStep(baseMidi);
+                }
+            } catch (err) { console.error('音訊播放發生錯誤:', err); }
+        }
+
+        function noteOff(baseMidi, force = false) {
+            if (!force && isMidiStillHeld(baseMidi)) {
+                syncActiveKeys();
+                return;
+            }
+            releaseVoicesForMidi(baseMidi, TONE_PRESETS[state.currentPreset].release);
+            syncActiveKeys();
+        }
+
+        function releaseVoicesForMidi(baseMidi, releaseTime) {
+            const voices = state.activeVoices.get(baseMidi);
+            if (!voices || voices.length === 0 || !state.audioCtx) {
+                state.activeVoices.delete(baseMidi);
+                return;
+            }
+            const ctx = state.audioCtx, now = ctx.currentTime;
+            voices.forEach(voice => {
+                try {
+                    voice.envGain.gain.cancelScheduledValues(now);
+                    voice.envGain.gain.setValueAtTime(Math.max(voice.envGain.gain.value, 0.0001), now);
+                    voice.envGain.gain.exponentialRampToValueAtTime(0.0001, now + releaseTime);
+                    voice.oscillators.forEach(osc => osc.stop(now + releaseTime + 0.02));
+                } catch (e) {}
+            });
+            state.activeVoices.delete(baseMidi);
+        }
+
+        function syncGuideButtonUI() {
+            const btn = document.getElementById('toggleGuideBtn');
+            const demoBtn = document.getElementById('demoPlayBtn');
+            const resetBtn = document.getElementById('resetSongBtn');
+            const song = SONG_LIBRARY[state.currentSongIndex];
+            const free = isFreePlaySong(song);
+
+            if (free) {
+                btn.className = 'btn-amber-idle btn-disabled-soft compact-btn font-bold rounded-lg transition-all flex items-center gap-0.5 shrink-0';
+                btn.textContent = '💡 亮燈：關';
+                if (!state.isDemoPlaying) {
+                    demoBtn.className = 'btn-demo-idle btn-disabled-soft compact-btn font-bold rounded-lg transition-all flex items-center gap-0.5 shrink-0';
+                }
+                resetBtn.className = 'btn-reset-bright btn-disabled-soft compact-btn font-bold rounded-lg transition-all shrink-0';
+                return;
+            }
+
+            resetBtn.className = 'btn-reset-bright compact-btn font-bold rounded-lg transition-all shrink-0';
+            if (!state.isDemoPlaying) {
+                demoBtn.className = 'btn-demo-idle compact-btn font-bold rounded-lg transition-all flex items-center gap-0.5 shrink-0';
+            }
+
+            if (state.tutorEnabled) {
+                btn.className = 'btn-amber-active compact-btn font-bold rounded-lg transition-all flex items-center gap-0.5 shrink-0';
+                btn.textContent = '💡 亮燈：開';
+            } else {
+                btn.className = 'btn-amber-idle compact-btn font-bold rounded-lg transition-all flex items-center gap-0.5 shrink-0';
+                btn.textContent = '💡 亮燈：關';
+            }
+        }
+
+        function initTutorSystem() {
+            const selector = document.getElementById('songSelector');
+            selector.innerHTML = '';
+            SONG_LIBRARY.forEach((song, idx) => {
+                const opt = document.createElement('option');
+                opt.value = idx; opt.textContent = song.title; selector.appendChild(opt);
+            });
+            selector.value = String(state.currentSongIndex);
+            selector.addEventListener('change', (e) => {
+                initAudioEngine();
+                stopDemoPlayback();
+                state.currentSongIndex = parseInt(e.target.value, 10);
+                state.currentNoteIndex = 0;
+                const selectedSong = SONG_LIBRARY[state.currentSongIndex];
+                state.tutorEnabled = !isFreePlaySong(selectedSong);
+                syncGuideButtonUI();
+                renderSheetTrack();
+                highlightCurrentGuideKey();
+            });
+            document.getElementById('toggleGuideBtn').addEventListener('click', () => {
+                initAudioEngine();
+                const song = SONG_LIBRARY[state.currentSongIndex];
+                if (isFreePlaySong(song)) return;
+                state.tutorEnabled = !state.tutorEnabled;
+                syncGuideButtonUI();
+                highlightCurrentGuideKey();
+            });
+            document.getElementById('demoPlayBtn').addEventListener('click', () => {
+                initAudioEngine();
+                const song = SONG_LIBRARY[state.currentSongIndex];
+                if (isFreePlaySong(song)) return;
+                state.isDemoPlaying ? stopDemoPlayback() : startDemoPlayback();
+            });
+            document.getElementById('resetSongBtn').addEventListener('click', () => {
+                initAudioEngine();
+                const song = SONG_LIBRARY[state.currentSongIndex];
+                if (isFreePlaySong(song)) return;
+                stopDemoPlayback(); state.currentNoteIndex = 0; renderSheetTrack(); highlightCurrentGuideKey();
+            });
+            syncGuideButtonUI();
+            renderSheetTrack();
+            highlightCurrentGuideKey();
+        }
+
+        function renderSheetTrack() {
+            const track = document.getElementById('sheetNotesTrack');
+            const song = SONG_LIBRARY[state.currentSongIndex];
+            track.innerHTML = '';
+            if (isFreePlaySong(song)) {
+                const hint = document.createElement('div');
+                hint.className = 'w-full h-9 sm:h-11 flex items-center justify-center text-xs sm:text-sm text-emerald-300 font-bold whitespace-nowrap px-2 leading-none';
+                hint.textContent = '🎹 自由彈奏模式：可直接按下方琴鍵自由彈，或從上方「琴譜」選歌自動示範';
+                track.appendChild(hint);
+                updateSheetTrackUI();
+                return;
+            }
+            song.notes.forEach((item, idx) => {
+                const card = document.createElement('div');
+                card.id = `sheet-note-${idx}`;
+                card.className = 'sheet-note-box border';
+                card.addEventListener('click', () => {
+                    initAudioEngine();
+                    stopDemoPlayback(); state.currentNoteIndex = idx; updateSheetTrackUI(); highlightCurrentGuideKey();
+                });
+                card.innerHTML = formatSolfegeHtml(item.s, 'text-sm sm:text-base lg:text-xl font-mono-tech font-black');
+                track.appendChild(card);
+            });
+            updateSheetTrackUI();
+        }
+
+        function updateSheetTrackUI() {
+            const song = SONG_LIBRARY[state.currentSongIndex];
+            if (isFreePlaySong(song)) {
+                document.getElementById('songProgressBadge').textContent = '自由';
+                document.getElementById('songProgressBar').style.width = '0%';
+                renderKtvLyrics();
+                return;
+            }
+            const total = song.notes.length;
+            const current = state.currentNoteIndex;
+            document.getElementById('songProgressBadge').textContent = `${Math.min(current, total)} / ${total}`;
+            document.getElementById('songProgressBar').style.width = `${total > 0 ? (Math.min(current, total) / total) * 100 : 0}%`;
+            for (let i = 0; i < total; i++) {
+                const card = document.getElementById(`sheet-note-${i}`);
+                if (!card) continue;
+                if (i < current) {
+                    card.className = 'sheet-note-box border border-emerald-400/50 bg-emerald-900/40 text-emerald-300';
+                } else if (i === current) {
+                    card.className = 'sheet-note-box border-2 border-amber-300 bg-amber-500/30 text-amber-100 shadow-[0_0_12px_rgba(251,191,36,0.5)]';
+                    card.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+                } else {
+                    card.className = 'sheet-note-box border border-slate-700 bg-slate-900 text-slate-100 hover:border-slate-500';
+                }
+            }
+            renderKtvLyrics();
+        }
+
+        function highlightCurrentGuideKey() {
+            keyElementsMap.forEach(el => el.classList.remove('guide-target'));
+            const feedbackEl = document.getElementById('tutorFeedbackText');
+            const song = SONG_LIBRARY[state.currentSongIndex];
+            if (isFreePlaySong(song) || !state.tutorEnabled) {
+                feedbackEl.textContent = '自由彈奏';
+                feedbackEl.className = 'text-emerald-300 font-bold whitespace-nowrap leading-none';
+                return;
+            }
+            if (state.currentNoteIndex >= song.notes.length) {
+                feedbackEl.textContent = '🎉 恭喜完成！';
+                feedbackEl.className = 'text-emerald-300 font-bold whitespace-nowrap leading-none';
+                return;
+            }
+            const targetNoteObj = song.notes[state.currentNoteIndex];
+            const keyDef = NOTE_NAME_TO_DEF.get(targetNoteObj.n);
+            if (keyDef) {
+                const keyEl = keyElementsMap.get(keyDef.midi);
+                if (keyEl) keyEl.classList.add('guide-target'); (targetNoteObj.c||[]).forEach(cn=>{const cd=NOTE_NAME_TO_DEF.get(cn); const ce=cd&&keyElementsMap.get(cd.midi); if(ce) ce.classList.add('guide-target');});
+                feedbackEl.textContent = `按黃光鍵 ${targetNoteObj.s}`;
+                feedbackEl.className = 'text-amber-300 font-bold whitespace-nowrap leading-none';
+            }
+        }
+
+        function checkTutorStep(pressedMidi) {
+            const song = SONG_LIBRARY[state.currentSongIndex];
+            if (isFreePlaySong(song) || state.currentNoteIndex >= song.notes.length) return;
+            const targetNoteObj = song.notes[state.currentNoteIndex];
+            const targetDef = NOTE_NAME_TO_DEF.get(targetNoteObj.n);
+            if (targetDef && pressedMidi === targetDef.midi) {
+                state.currentNoteIndex++; updateSheetTrackUI(); highlightCurrentGuideKey();
+            } else {
+                const feedbackEl = document.getElementById('tutorFeedbackText');
+                feedbackEl.textContent = `找黃光鍵 ${targetNoteObj.s}`;
+                feedbackEl.className = 'text-rose-300 font-bold whitespace-nowrap leading-none';
+            }
+        }
+
+        function startDemoPlayback() {
+            stopDemoPlayback();
+            const song = SONG_LIBRARY[state.currentSongIndex];
+            if (isFreePlaySong(song)) return;
+            initAudioEngine();
+            if (state.currentNoteIndex >= song.notes.length) state.currentNoteIndex = 0;
+            state.isDemoPlaying = true;
+            const demoBtn = document.getElementById('demoPlayBtn');
+            demoBtn.className = 'btn-demo-playing compact-btn font-bold rounded-lg transition-all flex items-center gap-0.5 shrink-0';
+            demoBtn.textContent = '⏹ 停止';
+            const beatMs = (60 / song.tempo) * 1000;
+            let accumulatedDelay = 0;
+            for (let i = state.currentNoteIndex; i < song.notes.length; i++) {
+                const noteItem = song.notes[i], keyDef = NOTE_NAME_TO_DEF.get(noteItem.n), durationMs = noteItem.d * beatMs;
+                const startTimer = setTimeout(() => {
+                    if (!state.isDemoPlaying) return;
+                    state.currentNoteIndex = i; updateSheetTrackUI(); highlightCurrentGuideKey();
+                    if (keyDef) {
+                        noteOn(keyDef.midi, true); (noteItem.c||[]).forEach(cn=>{const cd=NOTE_NAME_TO_DEF.get(cn); if(cd){noteOn(cd.midi,true); state.demoTimers.push(setTimeout(()=>noteOff(cd.midi,true),durationMs*0.92));}});
+                        const stopTimer = setTimeout(() => { noteOff(keyDef.midi, true); }, durationMs * 0.85);
+                        state.demoTimers.push(stopTimer);
+                    }
+                }, accumulatedDelay);
+                state.demoTimers.push(startTimer); accumulatedDelay += durationMs;
+            }
+            const endTimer = setTimeout(() => {
+                state.currentNoteIndex = song.notes.length; updateSheetTrackUI(); highlightCurrentGuideKey();
+                stopDemoPlayback(false);
+            }, accumulatedDelay + 150);
+            state.demoTimers.push(endTimer);
+        }
+
+        function stopDemoPlayback(resetFeedback = true) {
+            state.isDemoPlaying = false;
+            state.demoTimers.forEach(t => clearTimeout(t)); state.demoTimers = [];
+            keyElementsMap.forEach((_, midi) => noteOff(midi, true));
+            const song = SONG_LIBRARY[state.currentSongIndex];
+            const demoBtn = document.getElementById('demoPlayBtn');
+            if (isFreePlaySong(song)) {
+                demoBtn.className = 'btn-demo-idle btn-disabled-soft compact-btn font-bold rounded-lg transition-all flex items-center gap-0.5 shrink-0';
+            } else {
+                demoBtn.className = 'btn-demo-idle compact-btn font-bold rounded-lg transition-all flex items-center gap-0.5 shrink-0';
+            }
+            demoBtn.textContent = '▶ 自動示範';
+            if (resetFeedback) highlightCurrentGuideKey();
+        }
+
+        function renderKtvLyrics() {
+            const lineEl = document.getElementById('ktvLine');
+            if (!lineEl) return;
+
+            const song = SONG_LIBRARY[state.currentSongIndex];
+            if (isFreePlaySong(song)) {
+                lineEl.innerHTML = '<span class="ktv-char ktv-upcoming">♪ 自由彈奏 ♪</span>';
+                return;
+            }
+
+            const phrases = buildSemanticPhrases(song);
+            if (phrases.length === 0) {
+                lineEl.innerHTML = '<span class="ktv-char ktv-upcoming">♪ 跟彈簡譜練習 ♪</span>';
+                return;
+            }
+
+            const curNoteIdx = state.currentNoteIndex;
+            if (curNoteIdx >= song.notes.length) {
+                lineEl.innerHTML = '<span class="ktv-char ktv-active-char">🎉 整首完成！</span>';
+                return;
+            }
+
+            let activePhrase = phrases.find(p => curNoteIdx >= p[0].index && curNoteIdx <= p[p.length - 1].index);
+            if (!activePhrase) {
+                const prevPhrase = [...phrases].reverse().find(p => p[p.length - 1].index < curNoteIdx);
+                activePhrase = prevPhrase || phrases[0];
+            }
+
+            let highlightIdx = -1;
+            const exactMatch = activePhrase.find(item => item.index === curNoteIdx);
+            if (exactMatch) {
+                highlightIdx = exactMatch.index;
+            } else {
+                const nextInPhrase = activePhrase.find(item => item.index > curNoteIdx);
+                highlightIdx = nextInPhrase ? nextInPhrase.index : activePhrase[activePhrase.length - 1].index;
+            }
+
+            const frag = document.createDocumentFragment();
+            activePhrase.forEach(item => {
+                const span = document.createElement('span');
+                span.className = 'ktv-char';
+                span.textContent = item.char;
+                if (item.index < highlightIdx) span.classList.add('ktv-past');
+                else if (item.index === highlightIdx) span.classList.add('ktv-active-char');
+                else span.classList.add('ktv-upcoming');
+                frag.appendChild(span);
+            });
+
+            lineEl.innerHTML = '';
+            lineEl.appendChild(frag);
+        }
+
+        function buildPianoKeyboard() {
+            const container = document.getElementById('pianoKeysContainer');
+            container.innerHTML = ''; keyElementsMap.clear();
+            const whiteKeys = KEY_DEFINITIONS.filter(k => k.type === 'white');
+            const totalWhites = whiteKeys.length, whiteWidthPercent = 100 / totalWhites;
+            whiteKeys.forEach((keyDef) => {
+                const keyEl = document.createElement('div');
+                keyEl.className = 'key-white';
+                keyEl.dataset.midi = keyDef.midi;
+                keyEl.innerHTML = `
+                    <span class="guide-dot"></span>
+                    ${formatSolfegeHtml(keyDef.solfege, 'text-[11px] sm:text-sm lg:text-lg font-mono-tech font-black text-slate-800')}
+                `;
+                container.appendChild(keyEl); keyElementsMap.set(keyDef.midi, keyEl);
+            });
+            let whiteIndexCounter = 0;
+            KEY_DEFINITIONS.forEach((keyDef) => {
+                if (keyDef.type === 'white') { whiteIndexCounter++; }
+                else {
+                    const keyEl = document.createElement('div');
+                    keyEl.className = 'key-black';
+                    keyEl.dataset.midi = keyDef.midi;
+                    const blackWidthPercent = whiteWidthPercent * 0.62;
+                    const leftPercent = (whiteIndexCounter * whiteWidthPercent) - (blackWidthPercent / 2);
+                    keyEl.style.width = `${blackWidthPercent}%`; keyEl.style.left = `${leftPercent}%`;
+                    keyEl.innerHTML = `
+                        <span class="guide-dot"></span>
+                        ${formatSolfegeHtml(keyDef.solfege, 'text-[9px] sm:text-[11px] lg:text-sm font-mono-tech font-bold text-slate-100')}
+                    `;
+                    container.appendChild(keyEl); keyElementsMap.set(keyDef.midi, keyEl);
+                }
+            });
+            highlightCurrentGuideKey();
+        }
+
+        function setupPointerInteractions() {
+            const container = document.getElementById('pianoKeysContainer');
+
+            function getMidiAtPoint(clientX, clientY) {
+                const target = document.elementFromPoint(clientX, clientY);
+                if (!target) return null;
+                const keyEl = target.closest('[data-midi]');
+                if (!keyEl || !container.contains(keyEl)) return null;
+                return parseInt(keyEl.dataset.midi, 10);
+            }
+
+            // 全域首次觸控解鎖音訊（確保 Samsung / iPhone / LINE 瀏覽器 / Chrome 一碰就響）
+            ['touchstart', 'pointerdown', 'mousedown'].forEach(evtName => {
+                window.addEventListener(evtName, unlockAudioContextForMobile, { passive: true });
+            });
+
+            container.addEventListener('pointerdown', (e) => {
+                if (e.pointerType === 'mouse' && e.button !== 0) return;
+                e.preventDefault();
+                unlockAudioContextForMobile();
+                try {
+                    if (e.target && e.target.hasPointerCapture && e.target.hasPointerCapture(e.pointerId)) {
+                        e.target.releasePointerCapture(e.pointerId);
+                    }
+                } catch (err) {}
+
+                tryAutoLandscape();
+                if (state.isDemoPlaying) stopDemoPlayback();
+
+                const midi = getMidiAtPoint(e.clientX, e.clientY);
+                state.activePointers.set(e.pointerId, { midi, x: e.clientX });
+                if (midi !== null) noteOn(midi);
+            });
+
+            window.addEventListener('pointermove', (e) => {
+                if (!state.activePointers.has(e.pointerId)) return;
+                if (e.cancelable) e.preventDefault();
+
+                const prevInfo = state.activePointers.get(e.pointerId);
+                const prevMidi = prevInfo.midi;
+                const currentMidi = getMidiAtPoint(e.clientX, e.clientY);
+
+                if (currentMidi !== prevMidi) {
+                    state.activePointers.set(e.pointerId, { midi: currentMidi, x: e.clientX });
+                    if (prevMidi !== null) noteOff(prevMidi);
+                    if (currentMidi !== null) noteOn(currentMidi);
+                }
+            }, { passive: false });
+
+            const handlePointerEnd = (e) => {
+                if (!state.activePointers.has(e.pointerId)) return;
+                const prevInfo = state.activePointers.get(e.pointerId);
+                const prevMidi = prevInfo.midi;
+                state.activePointers.delete(e.pointerId);
+                if (prevMidi !== null) noteOff(prevMidi);
+            };
+
+            window.addEventListener('pointerup', handlePointerEnd);
+            window.addEventListener('pointercancel', handlePointerEnd);
+
+            window.addEventListener('blur', () => {
+                state.activePointers.clear();
+                state.pressedKeyboardCodes.clear();
+                keyElementsMap.forEach((_, midi) => noteOff(midi, true));
+            });
+
+            document.addEventListener('visibilitychange', () => {
+                if (document.visibilityState === 'visible') {
+                    unlockAudioContextForMobile();
+                } else {
+                    state.activePointers.clear();
+                    state.pressedKeyboardCodes.clear();
+                    keyElementsMap.forEach((_, midi) => noteOff(midi, true));
+                }
+            });
+        }
+
+        function setupKeyboardAndControls() {
+            function isTypingTarget(el) {
+                return el && (['INPUT', 'TEXTAREA', 'SELECT'].includes((el.tagName || '').toUpperCase()) || el.isContentEditable);
+            }
+
+            window.addEventListener('keydown', (e) => {
+                if (e.repeat || isTypingTarget(e.target)) return;
+                if (KEYCODE_TO_MIDI.has(e.code)) {
+                    e.preventDefault();
+                    unlockAudioContextForMobile();
+                    if (state.isDemoPlaying) stopDemoPlayback();
+                    state.pressedKeyboardCodes.add(e.code);
+                    noteOn(KEYCODE_TO_MIDI.get(e.code));
+                }
+            });
+
+            window.addEventListener('keyup', (e) => {
+                if (isTypingTarget(e.target)) return;
+                if (KEYCODE_TO_MIDI.has(e.code)) {
+                    state.pressedKeyboardCodes.delete(e.code);
+                    noteOff(KEYCODE_TO_MIDI.get(e.code));
+                }
+            });
+
+            document.querySelectorAll('.preset-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    unlockAudioContextForMobile();
+                    const presetKey = btn.dataset.preset; state.currentPreset = presetKey;
+                    document.querySelectorAll('.preset-btn').forEach(b => {
+                        b.classList.remove('btn-glow-active');
+                        b.classList.add('btn-preset-idle');
+                    });
+                    btn.classList.add('btn-glow-active');
+                    btn.classList.remove('btn-preset-idle');
+                });
+            });
+
+            document.getElementById('masterVolume').addEventListener('input', (e) => {
+                unlockAudioContextForMobile();
+                if (state.masterGain) state.masterGain.gain.setValueAtTime(parseFloat(e.target.value), state.audioCtx.currentTime);
+            });
+        }
+
+        function updateActiveNotesDisplay() {
+            const el = document.getElementById('activeNotesDisplay');
+            if (!el) return;
+            const activeMidis = [];
+            state.activeVoices.forEach((voices, midi) => {
+                if (voices && voices.length > 0) activeMidis.push(midi);
+            });
+
+            if (activeMidis.length === 0) {
+                el.textContent = '待機中';
+                el.className = 'text-[11px] lg:text-xs font-mono-tech font-bold text-slate-400 leading-none';
+                return;
+            }
+            activeMidis.sort((a, b) => a - b);
+            const sols = activeMidis.map(midi => {
+                const found = KEY_DEFINITIONS.find(k => k.midi === midi);
+                return found ? found.solfege : '';
+            }).filter(Boolean);
+            el.textContent = sols.join(' + ') || '待機中';
+            el.className = 'text-[11px] lg:text-xs font-mono-tech font-bold text-emerald-400 leading-none';
+        }
+
+        function spawnNoteParticles() {
+            const canvas = document.getElementById('visualizerCanvas');
+            if (!canvas) return;
+            const rect = canvas.getBoundingClientRect();
+            if (rect.width === 0) return;
+            const x = rect.width * 0.15 + Math.random() * rect.width * 0.7;
+            const color = 'rgba(56,189,248,';
+            for (let i = 0; i < 6; i++) {
+                state.particles.push({
+                    x, y: rect.height * 0.7 + Math.random() * 20,
+                    vx: (Math.random() - 0.5) * 2.5,
+                    vy: -Math.random() * 2.5 - 1,
+                    life: 1, decay: 0.008 + Math.random() * 0.012,
+                    color, size: 2 + Math.random() * 4
+                });
+            }
+        }
+
+        function initVisualizer() {
+            const canvas = document.getElementById('visualizerCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            function resize() {
+                const rect = canvas.parentElement.getBoundingClientRect();
+                canvas.width = rect.width * (window.devicePixelRatio || 1);
+                canvas.height = rect.height * (window.devicePixelRatio || 1);
+                canvas.style.width = rect.width + 'px';
+                canvas.style.height = rect.height + 'px';
+                ctx.setTransform(window.devicePixelRatio || 1, 0, 0, window.devicePixelRatio || 1, 0, 0);
+            }
+            resize();
+            window.addEventListener('resize', resize);
+
+            function draw() {
+                requestAnimationFrame(draw);
+                const w = canvas.width / (window.devicePixelRatio || 1);
+                const h = canvas.height / (window.devicePixelRatio || 1);
+                ctx.clearRect(0, 0, w, h);
+
+                if (state.analyser) {
+                    const dataArray = new Uint8Array(state.analyser.frequencyBinCount);
+                    state.analyser.getByteFrequencyData(dataArray);
+                    const barWidth = w / dataArray.length * 1.5;
+                    for (let i = 0; i < dataArray.length; i++) {
+                        const barHeight = (dataArray[i] / 255) * h * 0.6;
+                        const hue = 200 + (i / dataArray.length) * 60;
+                        ctx.fillStyle = `hsla(${hue}, 90%, 60%, 0.35)`;
+                        ctx.fillRect(i * barWidth, h - barHeight, barWidth * 0.85, barHeight);
+                    }
+                }
+
+                state.particles = state.particles.filter(p => p.life > 0);
+                state.particles.forEach(p => {
+                    p.x += p.vx; p.y += p.vy;
+                    p.vy += 0.03; p.life -= p.decay;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.size * p.life, 0, Math.PI * 2);
+                    ctx.fillStyle = p.color + Math.max(0, p.life).toFixed(2) + ')';
+                    ctx.fill();
+                });
+            }
+            draw();
+        }
+
+        function setupZoomGuard() {
+            const resetBtn = document.getElementById('resetZoomBtn');
+            const metaViewport = document.querySelector('meta[name="viewport"]');
+            if (!resetBtn || !window.visualViewport) return;
+
+            function checkZoom() {
+                const scale = window.visualViewport.scale || 1;
+                if (scale > 1.05) {
+                    resetBtn.classList.remove('hidden');
+                } else {
+                    resetBtn.classList.add('hidden');
+                }
+            }
+
+            resetBtn.addEventListener('click', () => {
+                window.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
+                if (metaViewport) {
+                    metaViewport.setAttribute('content', 'width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover');
+                }
+                document.body.style.zoom = '1';
+                setTimeout(() => {
+                    window.scrollTo(0, 0);
+                    checkZoom();
+                }, 120);
+            });
+
+            window.visualViewport.addEventListener('resize', checkZoom);
+            window.visualViewport.addEventListener('scroll', checkZoom);
+        }
+
+        function tryAutoLandscape() {
+            try {
+                if (screen && screen.orientation && typeof screen.orientation.lock === 'function') {
+                    screen.orientation.lock('landscape').catch(() => {});
+                }
+            } catch (e) {}
+        }
+
+        function init() {
+            buildPianoKeyboard();
+            setupPointerInteractions();
+            setupKeyboardAndControls();
+            initTutorSystem();
+            initVisualizer();
+            setupZoomGuard();
+
+            const welcomeModal = document.getElementById('welcomeGuideModal');
+            const startBtn = document.getElementById('startPlayModalBtn');
+            const openHelpBtn = document.getElementById('openHelpBtn');
+
+            startBtn?.addEventListener('click', () => {
+                unlockAudioContextForMobile();
+                tryAutoLandscape();
+                welcomeModal.classList.add('hidden-modal');
+            });
+
+            openHelpBtn?.addEventListener('click', () => {
+                welcomeModal.classList.remove('hidden-modal');
+            });
+
+            if (/Line/i.test(navigator.userAgent)) {
+                document.getElementById('lineBrowserBanner')?.classList.remove('hidden');
+            }
+            document.getElementById('closeLineBannerBtn')?.addEventListener('click', () => {
+                document.getElementById('lineBrowserBanner').classList.add('hidden');
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
