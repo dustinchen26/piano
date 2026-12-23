@@ -431,20 +431,7 @@
             .piano-bed { min-height: 340px; }
             footer { display: none !important; }
         }
-    #welcomeGuideModal>div{max-height:94dvh;overflow-y:auto}
-#songSelector{min-width:9.5em;padding-right:28px!important}
-@media(orientation:landscape) and (max-height:560px){
- #welcomeGuideModal>div{padding:10px 18px!important;max-width:min(96vw,720px)!important}
- #welcomeGuideModal>div>div:first-child{font-size:30px!important}
- #welcomeGuideModal>div>div:nth-child(2){font-size:34px!important;margin-top:2px!important}
- #welcomeGuideModal>div>div:nth-child(3){font-size:30px!important;margin-top:2px!important}
- #welcomeGuideModal p{font-size:15px!important;margin:4px 0!important}
- #welcomeGuideModal>div>div:nth-child(6){font-size:16px!important;line-height:1.45!important;padding:8px 14px!important;margin-bottom:10px!important}
- #startPlayModalBtn{font-size:19px!important;padding:9px 16px!important}
- header{display:none!important}
- .compact-btn,#songSelector{min-height:30px!important}
-}
-</style>
+    </style>
 </head>
 <body class="flex flex-col items-center">
 
@@ -471,13 +458,6 @@
             </div>
 
             <div class="space-y-2 text-xs sm:text-sm text-slate-200 leading-relaxed">
-<div class="p-3 rounded-xl bg-gradient-to-br from-rose-500/25 to-emerald-500/20 border border-rose-300/50 text-center">
-  <div class="text-2xl mb-1">🎄✨❤️✨🎄</div>
-  <p class="font-black text-white">Winny，Merry Christmas!</p>
-  <p class="text-rose-100 mt-1">謝謝妳陪我走過今年的每一天。<br>願妳的聖誕像雪一樣純白、像燈一樣閃亮，<br>而我的心，就像月亮一樣，一直陪著妳。🌙</p>
-  <p class="text-amber-200 font-bold mt-2">按下禮物，會自動為妳彈《月亮代表我的心》🎹</p>
-</div>
-
                 <div class="p-2.5 rounded-xl bg-slate-800/90 border border-slate-700">
                     <div class="font-bold text-amber-300 mb-0.5">1️⃣ 最上方選單：決定自己彈或自動彈</div>
                     <p class="text-slate-300">在最上方「<span class="text-white font-bold">琴譜</span>」下拉選單切換「<span class="text-emerald-300 font-bold">自由彈奏</span>」或內建歌曲（月亮代表我的心、給愛麗絲、小星星、小幸運、聖誕歌）。選曲後可按「<span class="text-emerald-300 font-bold">▶ 示範</span>」自動播放，或看「<span class="text-amber-300 font-bold">💡 亮燈</span>」提示跟彈。</p>
@@ -1829,43 +1809,6 @@
 
 <style>
 #xmasSnow{position:fixed;inset:0;pointer-events:none;z-index:40}
-body{background:#ffffff!important;background-image:linear-gradient(180deg,#fff7ed,#ffffff 40%,#fdf2f8)!important;color:#1e293b!important}
-.synth-chassis{background:linear-gradient(180deg,#ffffff,#f1f5f9)!important;border-color:#e2e8f0!important;position:relative;z-index:50}
-.tutor-bar{background:#fffbeb!important}
-header{position:relative!important;z-index:90!important}
-h1{position:relative;z-index:91;font-size:clamp(19px,3.2vw,26px)!important;background-image:linear-gradient(90deg,#be123c,#15803d)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important}
-h1+span{position:relative;z-index:91;font-size:clamp(13px,2vw,16px)!important;color:#334155!important;font-weight:700}
-header button,header select{font-size:15px!important;min-height:36px}
-#songSelector{font-size:16px!important;font-weight:800;min-height:40px;max-width:52vw}
-.compact-btn{font-size:16px!important;min-height:40px;padding:6px 14px!important}
-.tutor-bar{font-size:16px!important}
-button{font-size:15px}
-.ktv-char{font-size:clamp(24px,4.6vw,36px)!important}
-#ktvLine{flex-wrap:nowrap;max-width:100%}
-#tutorFeedbackText{color:#047857!important;font-size:16px!important}
-#welcomeGuideModal{background:rgba(255,255,255,.94)!important;z-index:100!important}
-#welcomeGuideModal>div{background:#ffffff!important;max-width:min(94vw,560px)!important;text-align:center!important;padding:28px 22px!important}
-#welcomeGuideModal *{color:#1f2937!important}
-#startPlayModalBtn{background:linear-gradient(90deg,#e11d48,#16a34a)!important;color:#ffffff!important;font-size:clamp(20px,5vw,26px)!important;padding:16px 20px!important;border-radius:18px!important}
-@media(max-width:640px){h1{font-size:19px!important}#songSelector{font-size:15px!important;max-width:44vw}.compact-btn{font-size:15px!important;padding:6px 10px!important}.ktv-char{font-size:26px!important}}
-/* 紅框文字撐滿每個區域 */
-header{gap:8px!important}
-header>div:first-child{flex:1;min-width:0}
-header button{font-size:clamp(15px,2.4vw,20px)!important;min-height:46px;padding:8px 16px!important}
-h1{font-size:clamp(23px,4.4vw,38px)!important}
-h1+span{font-size:clamp(15px,2.6vw,22px)!important}
-.tutor-bar{gap:6px!important;padding:6px 8px!important}
-.tutor-bar>div{width:100%;display:flex;gap:6px}
-.tutor-bar>div>div{flex:1;display:flex;gap:6px;min-width:0}
-.tutor-bar label{font-size:clamp(17px,2.8vw,24px)!important;align-self:center;color:#92400e!important}
-#songSelector{flex:1.6;min-width:0;max-width:none!important;font-size:clamp(17px,2.8vw,24px)!important;min-height:54px}
-.compact-btn{flex:1;justify-content:center;font-size:clamp(16px,2.7vw,23px)!important;min-height:54px;padding:10px 8px!important;white-space:nowrap}
-.preset-btn{flex:1}
-#tutorFeedbackText{font-size:clamp(16px,2.6vw,22px)!important}
-#songProgressBadge{font-size:clamp(13px,2vw,16px)!important;padding:6px 10px}
-.ktv-char{font-size:clamp(30px,7vw,54px)!important}
-#activeNotesDisplay{font-size:15px!important}
-@media(max-width:640px){h1{font-size:6vw!important}h1+span{font-size:4vw!important}.compact-btn{font-size:4.3vw!important;min-height:48px;padding:8px 2px!important}#songSelector{font-size:4.3vw!important;min-height:48px}.tutor-bar label{font-size:4.3vw!important}.ktv-char{font-size:9vw!important}header button{font-size:3.8vw!important;min-height:42px;padding:6px 8px!important}#tutorFeedbackText{font-size:4.2vw!important}}
 #xmasLights{position:fixed;top:0;left:0;right:0;height:26px;pointer-events:none;z-index:1;opacity:.55;display:flex;justify-content:space-around}
 #xmasLights i{width:9px;height:9px;border-radius:50%;margin-top:8px;animation:tw 1s infinite alternate}
 @keyframes tw{from{opacity:.25;transform:scale(.8)}to{opacity:1;transform:scale(1.25)}}
@@ -1875,27 +1818,41 @@ h1+span{font-size:clamp(15px,2.6vw,22px)!important}
  font-weight:900;font-size:clamp(28px,7vw,64px);color:#e11d48;text-align:center;opacity:0;
  text-shadow:0 0 18px #f43f5e,0 0 42px #22c55e;transition:all .7s cubic-bezier(.2,1.6,.4,1)}
 #xmasBanner.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
-/* 最小行高緊湊：高度還給琴鍵 */
-header,.tutor-bar,.compact-btn,#songSelector,.preset-btn,h1,h1+span,#tutorFeedbackText,.ktv-char{line-height:1.05!important}
-header{margin-bottom:2px!important}
-header button{min-height:32px!important;padding:3px 12px!important;font-size:clamp(14px,2vw,18px)!important}
-h1{font-size:clamp(20px,3.4vw,30px)!important}
-h1+span{font-size:clamp(13px,2vw,18px)!important}
-.tutor-bar{gap:3px!important;padding:3px 6px!important}
-.tutor-bar>div{gap:4px}
-.tutor-bar label{font-size:clamp(15px,2.2vw,20px)!important}
-#songSelector{min-height:34px!important;font-size:clamp(15px,2.2vw,20px)!important;padding:2px 6px!important}
-.compact-btn{min-height:34px!important;padding:3px 6px!important;font-size:clamp(14px,2.2vw,20px)!important}
-#tutorFeedbackText{font-size:clamp(14px,2vw,18px)!important}
+body{background:#ffffff!important;background-image:linear-gradient(180deg,#fff7ed,#ffffff 40%,#fdf2f8)!important;color:#1e293b!important}
+.synth-chassis{background:linear-gradient(180deg,#ffffff,#f1f5f9)!important;position:relative;z-index:50}
+.tutor-bar{background:#fffbeb!important;gap:3px!important;padding:3px 6px!important}
+header{position:relative!important;z-index:90!important;padding-top:8px!important;overflow:visible!important;gap:8px!important;margin-bottom:2px!important}
+header>div:first-child{flex:1;min-width:0}
+h1{position:relative;z-index:91;font-size:clamp(20px,3.4vw,30px)!important;line-height:1.3!important;overflow:visible!important;background-image:linear-gradient(90deg,#be123c,#15803d)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important}
+h1+span{position:relative;z-index:91;font-size:clamp(13px,2vw,18px)!important;color:#334155!important;font-weight:700;line-height:1.3!important}
+header button{font-size:clamp(14px,2vw,18px)!important;min-height:32px!important;padding:3px 12px!important;line-height:1.05!important}
+.tutor-bar>div{width:100%;display:flex;gap:4px}
+.tutor-bar>div>div{flex:1;display:flex;gap:4px;min-width:0}
+.tutor-bar label{font-size:clamp(15px,2.2vw,20px)!important;align-self:center;color:#92400e!important;line-height:1.05!important}
+#songSelector{flex:2.4!important;min-width:9.5em;max-width:none!important;font-size:clamp(15px,2.2vw,20px)!important;min-height:34px!important;padding:2px 28px 2px 6px!important;line-height:1.05!important;font-weight:800}
+.compact-btn{flex:1;justify-content:center;font-size:clamp(14px,2.2vw,20px)!important;min-height:34px!important;padding:3px 6px!important;white-space:nowrap;line-height:1.05!important}
+#demoPlayBtn,#toggleGuideBtn,#resetSongBtn{flex:.85!important}
+.preset-btn{flex:1}
+#tutorFeedbackText{color:#047857!important;font-size:clamp(14px,2vw,18px)!important;line-height:1.05!important}
 #ktvLyrics{overflow:hidden!important;min-height:0!important}
 #ktvLine{max-width:100%;overflow:hidden;flex-wrap:nowrap}
-.ktv-char{font-size:clamp(20px,3.6vw,32px)!important}
+.ktv-char{font-size:clamp(20px,3.6vw,32px)!important;line-height:1.05!important}
+#welcomeGuideModal{background:rgba(255,255,255,.94)!important;z-index:100!important}
+#welcomeGuideModal>div{background:#ffffff!important;max-width:min(94vw,600px)!important;max-height:96dvh;overflow-y:auto;text-align:center!important;padding:14px 16px!important}
+#welcomeGuideModal *{color:#1f2937!important}
+#welcomeGuideModal>div>div:first-child{font-size:min(9vw,5dvh,44px)!important;white-space:nowrap;line-height:1.1!important}
+#welcomeGuideModal>div>div:nth-child(2){font-size:min(9.5vw,6.5dvh,50px)!important;white-space:nowrap;line-height:1.15!important;margin-top:4px!important}
+#welcomeGuideModal>div>div:nth-child(3){font-size:min(9vw,5.5dvh,44px)!important;white-space:nowrap;line-height:1.15!important;margin-top:2px!important}
+#welcomeGuideModal p{font-size:min(4.5vw,2.6dvh,20px)!important;white-space:nowrap;line-height:1.3!important;margin:6px 0 0!important}
+#welcomeGuideModal>div>div:nth-child(6){font-size:min(5vw,2.9dvh,22px)!important;white-space:nowrap;line-height:1.45!important;padding:10px 14px!important;margin:10px 0 12px!important}
+#startPlayModalBtn{background:linear-gradient(90deg,#e11d48,#16a34a)!important;color:#ffffff!important;font-size:min(5.5vw,3.2dvh,26px)!important;white-space:nowrap;padding:11px 14px!important;border-radius:16px!important;line-height:1.2!important}
 @media(max-width:640px){h1{font-size:5vw!important}h1+span{font-size:3.4vw!important}.compact-btn{font-size:3.9vw!important;min-height:32px!important;padding:2px!important}#songSelector{font-size:3.9vw!important;min-height:32px!important}.tutor-bar label{font-size:3.9vw!important}.ktv-char{font-size:6.5vw!important}header button{font-size:3.6vw!important;min-height:30px!important;padding:2px 6px!important}#tutorFeedbackText{font-size:3.8vw!important}}
-/* 防切字 */
-header{padding-top:8px!important;overflow:visible!important}
-h1{line-height:1.3!important;overflow:visible!important}
-#songSelector{flex:2.4!important;text-overflow:clip}
-#demoPlayBtn,#toggleGuideBtn,#resetSongBtn{flex:.85!important}
+@media(orientation:landscape) and (max-height:560px){header{display:none!important}.compact-btn,#songSelector{min-height:30px!important}
+#welcomeGuideModal>div{display:grid!important;grid-template-columns:1fr 1.15fr;column-gap:18px;align-items:center;max-width:min(96vw,860px)!important;padding:12px 18px!important}
+#welcomeGuideModal>div>*{grid-column:1}
+#welcomeGuideModal>div>div:nth-child(6){grid-column:2;grid-row:1/6;margin:0 0 10px!important;text-align:left}
+#startPlayModalBtn{grid-column:2}
+}
 </style>
 <canvas id="xmasSnow"></canvas><div id="xmasLights"></div>
 <div id="xmasBanner">🎄 Merry Christmas<br>Winny ❤️</div>
@@ -1932,16 +1889,13 @@ h1{line-height:1.3!important;overflow:visible!important}
  setTimeout(()=>window.xmasBurst(),450);
  (function(){const m=document.getElementById('welcomeGuideModal');if(!m)return;
   const btn=document.getElementById('startPlayModalBtn');const box=m.firstElementChild;
-  box.innerHTML=`<div style="font-size:54px;line-height:1">🎄❤️🎄</div>
-   <div style="font-weight:900;color:#be123c;font-size:clamp(38px,10vw,60px);line-height:1.15;margin-top:10px">Winny<br>聖誕快樂！</div>
-   <div style="font-weight:900;color:#15803d;font-size:clamp(34px,9vw,54px);line-height:1.2;margin-top:8px">我愛你 ❤️</div>
-   <p style="font-size:clamp(17px,4.5vw,21px);font-weight:700;margin:16px 0 4px">這是我 12/25 送妳的小禮物</p>
-   <p style="font-size:15px;color:#475569;margin:0 0 14px">🔊 記得開聲音（iPhone 請關靜音）</p>
-   <div style="text-align:left;background:#fffbeb;border:2px solid #fcd34d;border-radius:16px;padding:14px 18px;margin:0 0 20px;font-size:clamp(19px,5.2vw,25px);font-weight:900;line-height:1.7">
-    📱 先把手機轉成橫的，鋼琴比較好彈<br>1️⃣ 點下面按鈕，聽聖誕歌 🎁<br>
-    2️⃣ 選琴譜，按 ▶ 自動示範 🎼<br>
-    3️⃣ 開亮燈，照亮的琴鍵彈 💡<br>
-    4️⃣ 也能直接用手指彈 🎹
+  box.innerHTML=`<div style="font-weight:900">🎄❤️🎄</div>
+   <div style="font-weight:900;color:#be123c">Winny 聖誕快樂！</div>
+   <div style="font-weight:900;color:#15803d">我愛你 ❤️</div>
+   <p style="font-weight:700">這是我 12/25 送妳的小禮物</p>
+   <p style="color:#475569">🔊 開聲音（iPhone 關靜音）</p>
+   <div style="text-align:left;background:#fffbeb;border:2px solid #fcd34d;border-radius:14px;font-weight:900">
+    📱 請把手機轉橫，方便彈琴<br>1️⃣ 點禮物聽聖誕歌 🎁<br>2️⃣ 選琴譜 ▶ 自動示範<br>3️⃣ 開亮燈，照亮鍵彈 💡<br>4️⃣ 直接用手指彈 🎹
    </div>`;
   if(btn)box.appendChild(btn);})();
  document.addEventListener('DOMContentLoaded',()=>{
@@ -1959,4 +1913,4 @@ h1{line-height:1.3!important;overflow:visible!important}
 </script>
 
 </body>
-</html>
+</html>
