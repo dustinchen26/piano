@@ -475,7 +475,7 @@
             </div>
 
             <button id="startPlayModalBtn" class="w-full py-2.5 px-5 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white font-black text-sm sm:text-base shadow-lg shadow-sky-500/30 border border-sky-300 transition-all cursor-pointer">
-                🎁 點我打開禮物・播放聖誕歌 🎄
+                🎁 點我打開禮物・播放小幸運 🎹
             </button>
         </div>
     </div>
@@ -1920,7 +1920,7 @@ header button{font-size:clamp(14px,2vw,18px)!important;min-height:32px!important
    <p style="font-weight:700">這是我 12/25 送妳的小禮物</p>
    <p style="color:#475569">🔊 開聲音（iPhone 關靜音）</p>
    <div style="text-align:left;background:#fffbeb;border:2px solid #fcd34d;border-radius:14px;font-weight:900">
-    📱 請把手機轉橫，方便彈琴<br>1️⃣ 點禮物聽聖誕歌 🎁<br>2️⃣ 選琴譜 ▶ 自動示範<br>3️⃣ 開亮燈，照亮鍵彈 💡<br>4️⃣ 直接用手指彈 🎹
+    📱 請把手機轉橫，方便彈琴<br>1️⃣ 點禮物聽小幸運 🎁<br>2️⃣ 選琴譜 ▶ 自動示範<br>3️⃣ 開亮燈，照亮鍵彈 💡<br>4️⃣ 直接用手指彈 🎹
    </div>`;
   if(btn)box.appendChild(btn);})();
  document.addEventListener('DOMContentLoaded',()=>{
@@ -1928,7 +1928,7 @@ header button{font-size:clamp(14px,2vw,18px)!important;min-height:32px!important
      window.xmasBurst();
      setTimeout(()=>{
        const sel=document.getElementById('songSelector');
-       const idx=[...sel.options].findIndex(o=>o.textContent.includes('聖誕歌'));
+       const idx=[...sel.options].findIndex(o=>o.textContent.includes('小幸運'));
        if(idx>=0){sel.value=idx;sel.dispatchEvent(new Event('change',{bubbles:true}));
          setTimeout(()=>document.getElementById('demoPlayBtn')?.click(),500);}
      },700);
@@ -1937,5 +1937,40 @@ header button{font-size:clamp(14px,2vw,18px)!important;min-height:32px!important
 })();
 </script>
 
+<!-- LETTER_MODAL_START -->
+<style>
+#letterModal{position:fixed;inset:0;z-index:200;background:rgba(255,255,255,.96);display:flex;align-items:center;justify-content:center;padding:10px}
+#letterModal .box{background:#fff;width:min(94vw,560px);max-height:96dvh;overflow-y:auto;border:2px solid #fda4af;border-radius:20px;box-shadow:0 20px 50px rgba(0,0,0,.25);padding:18px 20px 14px;text-align:left;color:#1f2937;font-family:'Noto Sans TC',sans-serif;line-height:1.45}
+#letterModal p{margin:0 0 8px;font-size:clamp(15px,4.2vw,18px);font-weight:500}
+#letterModal .dear{font-size:clamp(20px,5.5vw,26px);font-weight:900;color:#be123c}
+#letterModal .sign{text-align:right;font-weight:700;color:#be123c;margin-top:10px}
+#openGiftBtn{position:sticky;bottom:0;width:100%;margin-top:12px;padding:13px;border:0;border-radius:16px;background:linear-gradient(90deg,#e11d48,#16a34a);color:#fff;font-size:clamp(18px,5vw,24px);font-weight:900;cursor:pointer;box-shadow:0 8px 20px rgba(225,29,72,.35)}
+@media(orientation:landscape) and (max-height:560px){
+ #letterModal .box{width:min(96vw,760px);padding:12px 20px 10px}
+ #letterModal p{font-size:15px;margin-bottom:5px;line-height:1.35}
+}
+</style>
+<div id="letterModal">
+ <div class="box">
+  <p class="dear">Dear Winny,</p>
+  <p>聖誕快樂！🎄❤️</p>
+  <p>今年想送妳一份特別的禮物——<br>專屬於妳的「網頁電子琴」🎹</p>
+  <p>還記得當初，妳曾為我彈奏《小幸運》，<br>那段旋律，一直是我珍藏的美好回憶。</p>
+  <p>這一次，換我彈給妳聽了。</p>
+  <p>為了這份禮物，我花了不少心思，<br>從研究樂譜、理解音符，到程式設計與排版，<br>只希望能親自把這首歌完整地彈給妳聽。</p>
+  <p>謝謝妳讓我遇見生命中的小幸運，<br>而我最大的心願，<br>就是往後的每一個聖誕節，<br>都有妳陪在身邊。</p>
+  <p>我愛妳，寶貝。❤️</p>
+  <p class="sign">~永遠愛妳的 Dustin 2026/12/25</p>
+  <button id="openGiftBtn" type="button">🎁 打開禮物</button>
+ </div>
+</div>
+<script>
+document.getElementById('openGiftBtn').addEventListener('click',function(){
+  document.getElementById('letterModal').remove();
+  if(window.xmasBurst) window.xmasBurst();
+  // 原本的 welcomeGuideModal 本來就在底下，移除信件後自然露出
+});
+</script>
+<!-- LETTER_MODAL_END -->
 </body>
-</html>
+</html>
